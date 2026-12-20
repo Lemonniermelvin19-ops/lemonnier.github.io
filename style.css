@@ -55,3 +55,34 @@ h3{font-size:1.15rem;margin-bottom:.5rem}
 }
 
 .nav a.active { color: var(--accent); font-weight: 700; }
+
+/* ===== Animations ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero>*{animation:fadeUp .8s ease both}
+.hero>*:nth-child(2){animation-delay:.1s}
+.hero>*:nth-child(3){animation-delay:.2s}
+.hero>*:nth-child(4){animation-delay:.3s}
+.hero>*:nth-child(5){animation-delay:.4s}
+h1{background:linear-gradient(90deg,var(--text),var(--accent),var(--accent-2),var(--text));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .8s ease both,gradientMove 7s ease infinite}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card,.timeline-item{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.card:hover,.timeline-item:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.55);box-shadow:0 18px 40px rgba(2,8,23,.45)}
+.btn{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary:hover{box-shadow:0 10px 28px rgba(56,189,248,.35)}
+.nav a{position:relative;transition:color .25s ease}
+.nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s ease}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.hero-tags li,.tags li{transition:border-color .25s ease,color .25s ease,transform .25s ease}
+.hero-tags li:hover,.tags li:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+.card-link{transition:transform .25s ease}
+.card-link:hover{transform:translateX(4px)}
+.timeline-dot{box-shadow:0 0 0 0 rgba(56,189,248,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
