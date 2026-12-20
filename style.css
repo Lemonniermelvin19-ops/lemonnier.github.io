@@ -203,3 +203,16 @@ body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),tra
 .snake-head{animation:snakeHeadBob 2.4s ease-in-out infinite}
 @keyframes snakeHeadBob{0%,100%{margin-top:0}50%{margin-top:-3px}}
 @media (prefers-reduced-motion: reduce){.snake-body,.snake-body circle:first-child{animation:none}}
+
+/* ===== Serviette animée ===== */
+#dog-assistant{animation:towelSlide 7s ease-in-out infinite}
+@keyframes towelSlide{0%,100%{transform:translateX(8px) rotate(1.5deg)}50%{transform:translateX(-14px) translateY(-4px) rotate(-2deg)}}
+#dog-assistant .towelie{width:118px;height:118px;display:block;filter:drop-shadow(0 12px 26px rgba(56,189,248,.35))}
+.towelie-body{transform-origin:100px 170px;animation:towelSway 2.8s ease-in-out infinite}
+@keyframes towelSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+.towelie-arm-left{transform-origin:52px 104px;animation:armWaveL 2.8s ease-in-out infinite}
+.towelie-arm-right{transform-origin:148px 104px;animation:armWaveR 2.8s ease-in-out infinite}
+@keyframes armWaveL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+@keyframes armWaveR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(16deg)}}
+@media(max-width:640px){#dog-assistant .towelie{width:90px;height:90px}}
+@media (prefers-reduced-motion: reduce){#dog-assistant,.towelie-body,.towelie-arm-left,.towelie-arm-right{animation:none}}

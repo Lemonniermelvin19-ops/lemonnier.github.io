@@ -105,60 +105,51 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
 
-// ===== Petit serpent multicolore enroulé autour du cercle, sur toutes les pages =====
+// ===== Serviette animée, présente sur toutes les pages =====
 (function () {
-  const snakeSVG = `<svg class="snake" viewBox="0 0 200 200" role="img" aria-label="Petit serpent multicolore enroulé autour du cercle">
-  <defs>
-    <linearGradient id="snakeg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f43f5e"/><stop offset=".25" stop-color="#f59e0b"/>
-      <stop offset=".5" stop-color="#22c55e"/><stop offset=".75" stop-color="#06b6d4"/>
-      <stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <circle cx="100" cy="100" r="82" fill="#0f172a"/>
-  <circle cx="100" cy="100" r="82" fill="none" stroke="#1e2b47" stroke-width="3"/>
-  <!-- corps enroulé autour du cercle -->
-  <g class="snake-body">
-    <circle cx="100" cy="100" r="90" fill="none" stroke="url(#snakeg)" stroke-width="17" stroke-linecap="round" stroke-dasharray="505 62" transform="rotate(-38 100 100)"/>
-    <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-dasharray="4 26" opacity=".28" transform="rotate(-38 100 100)"/>
+  const towelSVG = `<svg class="towelie" viewBox="0 0 200 200" role="img" aria-label="Serviette, le personnage serviette animé">
+  <circle cx="100" cy="100" r="94" fill="#0f172a"/>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <g class="towelie-body">
+    <!-- jambes -->
+    <path d="M78 158v20M122 158v20" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="72" cy="182" rx="13" ry="6" fill="#111827"/>
+    <ellipse cx="128" cy="182" rx="13" ry="6" fill="#111827"/>
+    <!-- bras -->
+    <path class="towelie-arm towelie-arm-left" d="M52 104c-16 4-26 14-28 28" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
+    <path class="towelie-arm towelie-arm-right" d="M148 104c16 4 26 14 28 28" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
+    <!-- corps serviette -->
+    <path d="M52 34c16-8 80-8 96 0l6 124c-34 10-74 10-108 0z" fill="#38bdf8"/>
+    <path d="M52 34c16-8 80-8 96 0l2 34c-32-8-68-8-100 0z" fill="#7dd3fc"/>
+    <path d="M48 132c34 9 70 9 104 0l2 26c-34 10-74 10-108 0z" fill="#0284c7"/>
+    <path d="M60 48v96M140 48v96" stroke="#0284c7" stroke-width="3" opacity=".45"/>
+    <!-- yeux -->
+    <circle cx="80" cy="88" r="15" fill="#ffffff"/>
+    <circle cx="120" cy="88" r="15" fill="#ffffff"/>
+    <circle class="towelie-pupil" cx="80" cy="90" r="6" fill="#111827"/>
+    <circle class="towelie-pupil" cx="120" cy="90" r="6" fill="#111827"/>
+    <circle cx="82" cy="87" r="2" fill="#ffffff"/>
+    <circle cx="122" cy="87" r="2" fill="#ffffff"/>
+    <!-- bouche -->
+    <path class="towelie-mouth" d="M84 122c8 7 24 7 32 0" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="62" cy="112" rx="8" ry="5" fill="#f9a8d4" opacity=".75"/>
+    <ellipse cx="138" cy="112" rx="8" ry="5" fill="#f9a8d4" opacity=".75"/>
   </g>
-  <!-- queue -->
-  <path class="snake-tail" d="M168 158c14 8 24 6 30-4" fill="none" stroke="url(#snakeg)" stroke-width="11" stroke-linecap="round"/>
-  <!-- tête -->
-  <g class="snake-head">
-    <ellipse cx="142" cy="34" rx="27" ry="21" fill="url(#snakeg)" transform="rotate(24 142 34)"/>
-    <ellipse cx="132" cy="42" rx="15" ry="10" fill="#ffffff" opacity=".25" transform="rotate(24 132 42)"/>
-    <circle cx="134" cy="27" r="7.5" fill="#ffffff"/>
-    <circle cx="156" cy="36" r="7.5" fill="#ffffff"/>
-    <circle class="snake-pupil" cx="135" cy="28" r="3.8" fill="#111827"/>
-    <circle class="snake-pupil" cx="157" cy="37" r="3.8" fill="#111827"/>
-    <circle cx="136.5" cy="26.5" r="1.4" fill="#ffffff"/>
-    <circle cx="158.5" cy="35.5" r="1.4" fill="#ffffff"/>
-    <ellipse cx="124" cy="40" rx="6" ry="4" fill="#f9a8d4" opacity=".9"/>
-    <path d="M150 48c4 3 9 3 13 0" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-    <g class="snake-tongue">
-      <path d="M164 52c8 3 13 8 15 15M179 67l-7 2M179 67l1 8" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
-    </g>
-  </g>
-  <!-- étoiles -->
-  <text class="snake-star s1" x="58" y="82" font-size="17" fill="#fbbf24" font-family="system-ui">✦</text>
-  <text class="snake-star s2" x="118" y="118" font-size="13" fill="#67e8f9" font-family="system-ui">✦</text>
-  <text class="snake-star s3" x="76" y="138" font-size="11" fill="#f0abfc" font-family="system-ui">✦</text>
 </svg>`;
   const assistant = document.createElement("div");
   assistant.id = "dog-assistant";
   assistant.title = "Clique-moi !";
-  assistant.innerHTML = snakeSVG;
+  assistant.innerHTML = towelSVG;
   const bubble = document.createElement("div");
   bubble.id = "dog-bubble";
   document.body.append(bubble, assistant);
   const phrases = [
-    "Ssssalut, moi c'est Pixel !",
-    "Je m'enroule autour de ton portfolio !",
-    "Mes couleurs changent tout le temps !",
+    "Salut, moi c'est Serviette !",
+    "N'oublie pas d'apporter une serviette !",
+    "Je reste avec toi sur toutes les pages !",
     "Tu cherches un stage ? Va voir « Je recherche » !",
     "Clique sur Contact pour écrire à Melvin !",
-    "Ssssuper portfolio, non ?"
+    "Super portfolio, non ?"
   ];
   let phraseIndex = 0, bubbleTimer;
   function say(text) {
@@ -173,14 +164,13 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     phraseIndex = (phraseIndex + 1) % phrases.length;
     say(phrases[phraseIndex]);
     assistant.animate(
-      [{ transform: "rotate(0deg) scale(1)" },
-       { transform: "rotate(-7deg) scale(1.08)" },
-       { transform: "rotate(7deg) scale(1.08)" },
-       { transform: "rotate(0deg) scale(1)" }],
-      { duration: 620, easing: "ease-out" }
+      [{ transform: "translateY(0) rotate(0deg)" },
+       { transform: "translateY(-18px) rotate(-6deg)" },
+       { transform: "translateY(0) rotate(6deg)" },
+       { transform: "translateY(0) rotate(0deg)" }],
+      { duration: 600, easing: "ease-out" }
     );
   });
-  // Les yeux du serpent suivent le curseur
   let targetX = 0, targetY = 0, currentX = 0, currentY = 0, lastPointer = 0;
   window.addEventListener("pointermove", (event) => {
     lastPointer = Date.now();
@@ -192,7 +182,7 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     targetX = (dx / dist) * strength;
     targetY = (dy / dist) * strength;
   }, { passive: true });
-  (function animateSnake(now) {
+  (function animateTowel(now) {
     if (Date.now() - lastPointer > 1800) {
       const t = (now || 0) / 1000;
       targetX = Math.sin(t * 0.9) * 0.85;
@@ -200,11 +190,9 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     }
     currentX += (targetX - currentX) * 0.1;
     currentY += (targetY - currentY) * 0.1;
-    assistant.querySelectorAll(".snake-pupil").forEach((pupil) => {
-      pupil.style.transform = `translate(${(currentX * 3.2).toFixed(2)}px, ${(currentY * 2.6).toFixed(2)}px)`;
+    assistant.querySelectorAll(".towelie-pupil").forEach((pupil) => {
+      pupil.style.transform = `translate(${(currentX * 6).toFixed(2)}px, ${(currentY * 5).toFixed(2)}px)`;
     });
-    const head = assistant.querySelector(".snake-head");
-    if (head) head.style.transform = `translate(${(currentX * 4).toFixed(2)}px, ${(currentY * 3).toFixed(2)}px) rotate(${(currentX * 6).toFixed(2)}deg)`;
-    requestAnimationFrame(animateSnake);
+    requestAnimationFrame(animateTowel);
   })();
 })();
