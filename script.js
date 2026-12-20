@@ -111,7 +111,13 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   <defs><linearGradient id="pupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
   <circle cx="100" cy="100" r="96" fill="#0f172a"/>
   <circle cx="100" cy="100" r="96" fill="none" stroke="url(#pupg)" stroke-width="5"/>
-  <ellipse cx="100" cy="164" rx="62" ry="16" fill="#1e2b47"/>
+  <g class="puppy-branch">
+    <path d="M18 176c46-12 104-14 164-6" fill="none" stroke="#7c4a21" stroke-width="13" stroke-linecap="round"/>
+    <path d="M18 173c46-12 104-14 164-6" fill="none" stroke="#9a6535" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 166c8-12 22-16 34-12-4 12-16 19-34 12z" fill="#34d399"/>
+    <path d="M34 170c-8-10-20-13-30-9 4 10 14 16 30 9z" fill="#34d399"/>
+    <circle cx="176" cy="150" r="6" fill="#6ee7b7"/><circle cx="22" cy="156" r="5" fill="#6ee7b7"/>
+  </g>
   <g class="puppy-body">
     <path class="puppy-tail" d="M152 148c18-2 28-14 27-30" fill="none" stroke="#b07a45" stroke-width="11" stroke-linecap="round"/>
     <ellipse cx="104" cy="146" rx="52" ry="30" fill="#e8b07d"/>
@@ -119,7 +125,8 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     <ellipse cx="66" cy="166" rx="17" ry="9" fill="#e8b07d"/>
     <ellipse cx="140" cy="166" rx="17" ry="9" fill="#e8b07d"/>
     <g class="puppy-head">
-      <ellipse class="puppy-ear" cx="52" cy="104" rx="17" ry="34" fill="#8a5a33" transform="rotate(22 52 104)"/>
+      <ellipse class="puppy-ear puppy-ear-left" cx="44" cy="108" rx="15" ry="32" fill="#8a5a33"/>
+      <ellipse class="puppy-ear puppy-ear-right" cx="122" cy="104" rx="15" ry="30" fill="#8a5a33"/>
       <ellipse cx="82" cy="112" rx="46" ry="40" fill="#e8b07d"/>
       <ellipse cx="66" cy="92" rx="24" ry="17" fill="#f4c894"/>
       <ellipse cx="92" cy="130" rx="27" ry="19" fill="#fff3e2"/>

@@ -155,3 +155,20 @@ body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),tra
 #dog-assistant.awake .puppy-head{animation:none;transform:rotate(-4deg) translateY(-4px)}
 @media(max-width:640px){#dog-assistant .puppy{width:84px;height:84px}}
 @media (prefers-reduced-motion: reduce){.puppy-body,.puppy-head,.puppy-ear,.puppy-tail,.zzz{animation:none}.zzz{opacity:.8}}
+
+/* Chiot calé sur sa branche : il glisse doucement le long du bord */
+#dog-assistant{right:30px;animation:branchSlide 7s ease-in-out infinite}
+@keyframes branchSlide{
+  0%,100%{transform:translateX(10px) translateY(0) rotate(1.5deg)}
+  25%{transform:translateX(-12px) translateY(-3px) rotate(-1.5deg)}
+  50%{transform:translateX(-20px) translateY(0) rotate(-2.5deg)}
+  75%{transform:translateX(2px) translateY(-2px) rotate(.5deg)}
+}
+.puppy-ear-left{transform-origin:top right;animation:earSleepL 5s ease-in-out infinite}
+.puppy-ear-right{transform-origin:top left;animation:earSleepR 5s ease-in-out infinite}
+@keyframes earSleepL{0%,86%,100%{transform:rotate(10deg)}90%{transform:rotate(2deg)}94%{transform:rotate(16deg)}}
+@keyframes earSleepR{0%,60%,100%{transform:rotate(-10deg)}64%{transform:rotate(-2deg)}68%{transform:rotate(-16deg)}}
+.puppy-branch{transform-origin:100px 172px;animation:branchSway 7s ease-in-out infinite}
+@keyframes branchSway{0%,100%{transform:rotate(.8deg)}50%{transform:rotate(-.8deg)}}
+@media(max-width:640px){#dog-assistant{right:22px}}
+@media (prefers-reduced-motion: reduce){#dog-assistant,.puppy-branch{animation:none}}
