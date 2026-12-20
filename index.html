@@ -1,55 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon Portfolio</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
-    }
-    h1 { color: #38bdf8; }
-    section {
-      max-width: 650px;
-      margin: 30px auto;
-      padding: 25px;
-      background: #1e293b;
-      border-radius: 15px;
-    }
-    a { color: #38bdf8; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio professionnel de Melvin Lemonnier — étudiant en BTS SIO : projets d'école, stages et veille technologique." />
+  <title>Melvin Lemonnier — Portfolio BTS SIO SISR</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <header class="site-header">
+    <a class="logo" href="#accueil">Melvin<span>.</span></a>
+    <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#bts-sio">BTS SIO</a>
+      <a href="#projets">Projets d'école</a>
+      <a href="#stages">Stages</a>
+      <a href="#veille">Veille technologique</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <h1>Bonjour, je suis [Ton prénom] 👋</h1>
-  <p>Bienvenue sur mon portfolio !</p>
+  <main>
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <p class="eyebrow">Portfolio professionnel</p>
+      <h1>Bonjour, je suis Melvin Lemonnier.</h1>
+      <p class="hero-text">
+        Étudiant en <strong>BTS SIO, option SISR</strong> à l'IMCP, je m'intéresse aux réseaux,
+        aux systèmes et à la sécurité informatique. Je présente ici mes projets réalisés à l'école,
+        mes expériences en stage et ma veille technologique.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        <a class="btn btn-ghost" href="CV_Melvin_LEMONNIER.pdf" target="_blank" rel="noopener">Mon CV</a>
+      </div>
+      <!-- À compléter : option (SISR ou SLAM), école, ville, lien vers ton CV -->
+      <ul class="hero-tags">
+        <li>Option : SISR</li>
+        <li>École : IMCP</li>
+        <li>2<sup>e</sup> année</li>
+      </ul>
+    </section>
 
-  <section>
-    <h2>À propos de moi</h2>
-    <p>Je suis passionné(e) par le développement web.</p>
-  </section>
+    <!-- BTS SIO -->
+    <section id="bts-sio" class="section">
+      <p class="eyebrow">Ma formation</p>
+      <h2>Le BTS SIO, c'est quoi ?</h2>
+      <p class="lead">
+        Le BTS SIO est une formation de niveau Bac+2 qui prépare aux métiers de l'informatique.
+        Il propose deux spécialités : SISR, orientée vers l'administration des systèmes, des réseaux
+        et la cybersécurité, et SLAM, spécialisée dans le développement d'applications et de logiciels.
+        J'ai choisi l'option SISR, car elle correspond à mon intérêt pour les réseaux, les systèmes
+        et la sécurité informatique, tout en me permettant d'acquérir des compétences essentielles
+        pour administrer et protéger les infrastructures informatiques.
+      </p>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="badge">Mon option</span>
+          <h3>Option SISR</h3>
+          <p>Solutions d'Infrastructure, Systèmes et Réseaux : administration des systèmes et des réseaux, et cybersécurité des infrastructures informatiques.</p>
+        </article>
+        <article class="card">
+          <h3>Option SLAM</h3>
+          <p>Solutions Logicielles et Applications Métiers : conception et développement d'applications web, mobiles et de bases de données.</p>
+        </article>
+      </div>
+    </section>
 
-  <section>
-    <h2>Mes compétences</h2>
-    <p>HTML • CSS • JavaScript • GitHub</p>
-  </section>
+    <!-- PROJETS D'ÉCOLE -->
+    <section id="projets" class="section">
+      <p class="eyebrow">À l'école</p>
+      <h2>Mes projets d'école</h2>
+      <p class="section-intro">Les projets réalisés pendant ma formation à l'IMCP, de la conception de solutions innovantes à l'administration d'infrastructures réseau.</p>
+      <div class="grid grid-2">
+        <article class="card project">
+          <span class="badge">Projet de groupe · IMCP</span>
+          <h3>NovaTech — Lunettes intelligentes</h3>
+          <p>
+            Dans le cadre de ma formation à l'IMCP, j'ai contribué à la réalisation d'un projet
+            de groupe visant à concevoir des lunettes intelligentes innovantes. Baptisé NovaTech,
+            ce projet avait pour ambition d'améliorer la qualité de vie des utilisateurs en
+            proposant des fonctionnalités d'assistance adaptées aux besoins du quotidien.
+          </p>
+          <p style="margin-top:.8rem">
+            La solution développée intégrait des usages variés, allant de l'accompagnement médical
+            à l'amélioration du confort personnel, tout en exploitant les possibilités offertes
+            par les technologies connectées modernes. Ce projet m'a permis de renforcer mes
+            compétences en gestion de projet, travail d'équipe et conception de solutions innovantes.
+          </p>
+          <ul class="tags"><li>Gestion de projet</li><li>Travail d'équipe</li><li>Technologies connectées</li><li>Conception innovante</li></ul>
+        </article>
+        <article class="card project">
+          <span class="badge">Projet E6 · 2<sup>e</sup> année BTS SIO SISR</span>
+          <h3>Projet E6 — Mise en place d'une infrastructure réseau</h3>
+          <p>
+            Dans le cadre de ma deuxième année de BTS SIO, j'ai réalisé un projet E6 ayant pour
+            objectif de mettre en place et de configurer une infrastructure réseau complète.
+            Ce projet m'a permis de travailler sur Windows Server, pfSense, Proxmox et GLPI.
+          </p>
+          <p style="margin-top:.8rem">
+            <strong>Objectif :</strong> concevoir une infrastructure réseau fonctionnelle, sécurisée
+            et organisée, en respectant un schéma réseau défini au préalable.
+          </p>
+          <h4 class="missions-title">Missions réalisées</h4>
+          <ol class="missions">
+            <li>
+              <strong>Windows Server 2022</strong> — installation, configuration initiale du serveur
+              et mise en place des services nécessaires au fonctionnement de l'infrastructure.
+            </li>
+            <li>
+              <strong>GLPI</strong> — installation et configuration de l'outil pour la gestion du parc
+              informatique, découverte des fonctionnalités de gestion des équipements et des incidents.
+            </li>
+            <li>
+              <strong>VPN OpenVPN</strong> — installation et configuration d'OpenVPN sur les routeurs
+              pfSense, mise en place d'un accès VPN sécurisé, vérification et tests de la connexion à distance.
+            </li>
+            <li>
+              <strong>VLAN</strong> — création des VLAN sur pfSense et configuration sur Proxmox,
+              organisation des différents réseaux conformément au schéma réseau et vérification
+              de la communication entre les équipements.
+            </li>
+            <li>
+              <strong>Schéma réseau sur Draw.io</strong> — conception du schéma de l'infrastructure
+              (serveurs, routeurs, machines virtuelles et réseaux), identification des VLAN et des
+              connexions, mise au propre pour correspondre à l'infrastructure mise en place.
+            </li>
+          </ol>
+          <ul class="tags"><li>Windows Server 2022</li><li>pfSense</li><li>Proxmox</li><li>GLPI</li><li>OpenVPN</li><li>VLAN</li><li>Draw.io</li></ul>
+        </article>
+      </div>
+    </section>
 
-  <section>
-    <h2>Mes projets</h2>
-    <p>Projet 1 : Mon premier site web</p>
-    <p>Projet 2 : Mon application</p>
-  </section>
+    <!-- STAGES -->
+    <section id="stages" class="section">
+      <p class="eyebrow">En entreprise</p>
+      <h2>Mes stages</h2>
+      <p class="section-intro">Mes expériences professionnelles en informatique : support technique, maintenance, réseaux et installation de postes de travail.</p>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Mars – avril 2026 · Paris 1<sup>er</sup></p>
+          <h3>Technicien informatique (stage) — GEFOR</h3>
+          <ul class="missions">
+            <li>Support technique de niveau 1 : problèmes de réseaux, mise en place de logiciels, partage de fichiers</li>
+            <li>Configuration d'utilisateurs réseaux</li>
+            <li>Paramétrage d'ordinateurs</li>
+            <li>Installation de nouveaux postes de travail</li>
+          </ul>
+          <ul class="tags"><li>Support niveau 1</li><li>Réseaux</li><li>Postes de travail</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Janvier – février 2025 · Villers-Cotterêts (02)</p>
+          <h3>Technicien de maintenance (stage) — L'AS Motors</h3>
+          <ul class="missions">
+            <li>Maintenance informatique sur Mac, PC et tablettes</li>
+            <li>Diagnostic de matériels techniques : détection de pannes, recherche de solutions, mises à jour et changement de matériels</li>
+            <li>Intégration dans une équipe de deux salariés</li>
+          </ul>
+          <ul class="tags"><li>Maintenance</li><li>Diagnostic</li><li>Mac / PC / tablettes</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">2022 – 2024 · Provins (77) · 3 stages de 6 semaines</p>
+          <h3>Technicien informatique (stages) — EFFA</h3>
+          <ul class="missions">
+            <li>Appui à la maintenance de matériels électriques et informatiques</li>
+            <li>Câblage de matériels électroménagers</li>
+            <li>Installation de postes internet et raccordements fibre optique</li>
+            <li>Participation à l'installation de réseaux informatiques et de solutions de maison connectée (caméras, éclairage intelligent)</li>
+            <li>Intégration dans une équipe de 5 à 6 salariés</li>
+          </ul>
+          <ul class="tags"><li>Réseaux informatiques</li><li>Fibre optique</li><li>Maison connectée</li></ul>
+        </article>
+      </div>
+    </section>
 
-  <section>
-    <h2>Contact</h2>
-    <p>Email : exemple@gmail.com</p>
-    <a href="https://www.linkedin.com/">Mon LinkedIn</a>
-  </section>
+    <!-- VEILLE TECHNOLOGIQUE -->
+    <section id="veille" class="section">
+      <p class="eyebrow">Rester à jour</p>
+      <h2>Ma veille technologique</h2>
+      <p class="section-intro">
+        Je suis régulièrement l'actualité informatique pour découvrir les nouvelles technologies,
+        comprendre leurs usages et anticiper leur impact sur mon futur métier.
+        <!-- À compléter : tes sources (sites, newsletters, flux RSS, réseaux...) -->
+      </p>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge">Thème à compléter</span>
+          <h3>Titre de l'article ou du sujet</h3>
+          <p>Résumé en quelques phrases : ce que tu as retenu et pourquoi c'est important.</p>
+          <p class="meta">Source : à compléter · Date : à compléter</p>
+          <a href="#" class="card-link">Lire la source →</a>
+        </article>
+        <article class="card">
+          <span class="badge">Thème à compléter</span>
+          <h3>Titre de l'article ou du sujet</h3>
+          <p>Résumé en quelques phrases : ce que tu as retenu et pourquoi c'est important.</p>
+          <p class="meta">Source : à compléter · Date : à compléter</p>
+          <a href="#" class="card-link">Lire la source →</a>
+        </article>
+        <article class="card">
+          <span class="badge">Thème à compléter</span>
+          <h3>Titre de l'article ou du sujet</h3>
+          <p>Résumé en quelques phrases : ce que tu as retenu et pourquoi c'est important.</p>
+          <p class="meta">Source : à compléter · Date : à compléter</p>
+          <a href="#" class="card-link">Lire la source →</a>
+        </article>
+      </div>
+    </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Travaillons ensemble</h2>
+      <p>
+        Je recherche un stage de cinq semaines consécutives en administration système
+        et sécurité réseau. Une question ou une opportunité ? Contacte-moi directement
+        ou télécharge mon CV.
+      </p>
+      <div class="grid grid-3 contact-cards">
+        <article class="card">
+          <span class="badge">E-mail</span>
+          <h3><a href="mailto:lemonniermelvin19@gmail.com">lemonniermelvin19@gmail.com</a></h3>
+          <p>Réponse rapide par e-mail.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Téléphone</span>
+          <h3><a href="tel:+33783615790">07 83 61 57 90</a></h3>
+          <p>Appelle-moi ou laisse-moi un message.</p>
+        </article>
+        <article class="card">
+          <span class="badge">CV</span>
+          <h3>Melvin Lemonnier</h3>
+          <p>Technicien Systèmes et Réseaux — BTS SIO option SISR.</p>
+          <a class="card-link" href="CV_Melvin_LEMONNIER.pdf" download>Télécharger mon CV (PDF) →</a>
+        </article>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:lemonniermelvin19@gmail.com">M'envoyer un e-mail</a>
+        <a class="btn btn-ghost" href="tel:+33783615790">07 83 61 57 90</a>
+        <a class="btn btn-ghost" href="CV_Melvin_LEMONNIER.pdf" target="_blank" rel="noopener">Voir mon CV</a>
+        <a class="btn btn-ghost" href="https://github.com/Lemonniermelvin19-ops" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Melvin Lemonnier — Portfolio BTS SIO. Hébergé sur GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
