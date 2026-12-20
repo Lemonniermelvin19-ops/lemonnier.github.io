@@ -141,7 +141,7 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         <rect x="8" y="44" width="8" height="20" rx="4" fill="#38bdf8"/>
         <rect x="84" y="44" width="8" height="20" rx="4" fill="#38bdf8"/>
       </svg>
-      <span class="ai-badge">IA</span>
+      <span class="ai-badge">IA</span><span id="ai-hint">Clique sur moi pour des infos !</span>
     </button>`;
   document.body.appendChild(wrap);
 
@@ -150,6 +150,7 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const input = wrap.querySelector("#ai-input");
   wrap.querySelector("#ai-button").addEventListener("click", () => {
     panel.hidden = !panel.hidden;
+    const hint = wrap.querySelector("#ai-hint"); if (hint) hint.remove();
     if (!panel.hidden) input.focus();
   });
   wrap.querySelector("#ai-close").addEventListener("click", () => { panel.hidden = true; });
