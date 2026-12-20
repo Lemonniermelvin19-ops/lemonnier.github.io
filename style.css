@@ -86,3 +86,5 @@ h1{background:linear-gradient(90deg,var(--text),var(--accent),var(--accent-2),va
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+h1.typing::after{content:"|";color:var(--accent);-webkit-text-fill-color:var(--accent);animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}

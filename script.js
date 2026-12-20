@@ -27,3 +27,19 @@ const observer = new IntersectionObserver(
   { threshold: 0.12 }
 );
 revealItems.forEach((el) => observer.observe(el));
+
+// Animation machine à écrire sur le titre d'accueil
+const heroTitle = document.querySelector(".hero h1");
+if (heroTitle && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const fullText = heroTitle.textContent;
+  heroTitle.textContent = "";
+  heroTitle.classList.add("typing");
+  let i = 0;
+  const typeTimer = setInterval(() => {
+    heroTitle.textContent = fullText.slice(0, ++i);
+    if (i >= fullText.length) {
+      clearInterval(typeTimer);
+      setTimeout(() => heroTitle.classList.remove("typing"), 1600);
+    }
+  }, 55);
+}
