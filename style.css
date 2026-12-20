@@ -135,3 +135,23 @@ body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),tra
 @media(max-width:640px){#dog-assistant{width:84px;height:84px;right:10px;bottom:10px}#dog-assistant .dogbot{width:84px;height:84px}#dog-bubble{right:100px;bottom:72px}}
 @media print{#dog-assistant,#dog-bubble{display:none}}
 @media (prefers-reduced-motion: reduce){.dogbot,#dog-assistant,.dog-tail,.dog-tongue,.dog-ear{animation:none}}
+
+/* ===== Petit chiot qui dort ===== */
+#dog-assistant .puppy{width:112px;height:112px;display:block}
+.puppy-body{transform-origin:100px 150px;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025) translateY(-1.5px)}}
+.puppy-head{transform-origin:82px 120px;animation:headSleep 3.4s ease-in-out infinite}
+@keyframes headSleep{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg) translateY(1.5px)}}
+.puppy-ear{transform-box:fill-box;transform-origin:top center;animation:earTwitch 5s ease-in-out infinite}
+@keyframes earTwitch{0%,88%,100%{transform:rotate(22deg)}91%{transform:rotate(13deg)}94%{transform:rotate(27deg)}97%{transform:rotate(22deg)}}
+.puppy-tail{transform-origin:152px 148px;animation:tailSleep 4.5s ease-in-out infinite}
+@keyframes tailSleep{0%,100%{transform:rotate(0deg)}50%{transform:rotate(7deg)}}
+.zzz{opacity:0;animation:zzzFloat 3.6s ease-in-out infinite}
+.zzz.z2{animation-delay:1.2s}.zzz.z3{animation-delay:2.4s}
+@keyframes zzzFloat{0%{opacity:0;transform:translateY(6px)}35%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+#dog-assistant.awake .puppy-eye-closed{opacity:0}
+#dog-assistant.awake .puppy-eye-open{opacity:1}
+#dog-assistant.awake .zzz{animation:none;opacity:0}
+#dog-assistant.awake .puppy-head{animation:none;transform:rotate(-4deg) translateY(-4px)}
+@media(max-width:640px){#dog-assistant .puppy{width:84px;height:84px}}
+@media (prefers-reduced-motion: reduce){.puppy-body,.puppy-head,.puppy-ear,.puppy-tail,.zzz{animation:none}.zzz{opacity:.8}}
