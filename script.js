@@ -117,7 +117,7 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         <button id="ai-close" aria-label="Fermer">×</button>
       </div>
       <div id="ai-messages">
-        <p class="ai-msg ai-bot">Bonjour ! Je suis le petit agent de Melvin. Pose-moi une question sur son portfolio : stage, alternance, compétences, projets, CV...</p>
+        <p class="ai-msg ai-bot">Bonjour ! Moi, c'est le petit agent IA de Melvin, un peu comme son assistant personnel. Je connais son portfolio par cœur : pose-moi une question sur son stage, son alternance, ses compétences ou ses projets !</p>
       </div>
       <div class="ai-chips">
         <button type="button">Il cherche quoi ?</button>
@@ -166,6 +166,16 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     [/zone|où|ville|d[ée]placement|habite/, "Melvin est situé dans le 77, à Villenoy et ses alentours."],
     [/bonjour|salut|hello|coucou/, "Bonjour ! Pose-moi une question sur Melvin : son stage, son alternance, ses compétences, ses projets ou comment le contacter."],
     [/merci/, "Avec plaisir ! N'hésite pas si tu as une autre question sur le portfolio de Melvin."],
+
+    [/pourquoi|choisi|passion/, "Melvin a choisi l'option SISR parce qu'il s'intéresse aux réseaux, aux systèmes et à la sécurité informatique. Son objectif : administrer et protéger les infrastructures informatiques des entreprises."],
+    [/qualit|point fort|personnalit/, "Ses points forts : curieux, rigoureux, esprit d'équipe et adaptable. Il aime aussi la course de fond, le football, la musique et organiser des événements."],
+    [/anglais|langue/, "Melvin a un niveau d'anglais B1, suffisant pour lire de la documentation technique et échanger simplement."],
+    [/disponib|quand|date/, "Pour le stage : 5 semaines consécutives, à terminer avant fin avril. Pour l'alternance : début en septembre, rythme 3 jours en entreprise / 2 jours en CFA."],
+    [/github|lien/, "Tu es déjà sur son portfolio ! Tu peux aussi voir son GitHub : github.com/Lemonniermelvin19-ops."],
+    [/aide|que sais|tu peux/, "Je peux te parler de Melvin : sa formation, ses compétences, ses projets NovaTech et E6, ses stages, sa veille, son CV, sa lettre de motivation, et ce qu'il recherche. Pose-moi ta question !"],
+    [/au revoir|bye/, "Au revoir ! Merci de ta visite sur le portfolio de Melvin. Si tu as une opportunité de stage ou d'alternance, la page Contact est là pour ça."],
+    [/salaire|prix/, "Pour les questions de rémunération ou de convention de stage, le mieux est de contacter directement Melvin : lemonniermelvin19@gmail.com ou 07 83 61 57 90."],
+    [/permis|voiture|transport/, "Melvin est situé à Villenoy (77) et ses alentours. Pour les détails de déplacement, contacte-le directement au 07 83 61 57 90."],
     [/qui|melvin|pr[ée]sente/, "Melvin Lemonnier est étudiant en BTS SIO option SISR au CFA IMCP. Il se forme aux systèmes, réseaux et à la cybersécurité, et ce portfolio présente ses projets, stages, compétences et sa veille technologique."]
   ];
   function reply(question) {
