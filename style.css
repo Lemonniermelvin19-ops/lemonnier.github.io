@@ -88,3 +88,11 @@ h1{background:linear-gradient(90deg,var(--text),var(--accent),var(--accent-2),va
 }
 h1.typing::after{content:"|";color:var(--accent);-webkit-text-fill-color:var(--accent);animation:blink .7s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+
+/* ===== Avatar & touche pro ===== */
+.logo{display:inline-flex;align-items:center;gap:.55rem}
+.logo-avatar{width:34px;height:34px;border-radius:50%}
+.hero-avatar{width:132px;height:132px;border-radius:50%;margin-bottom:1.4rem;box-shadow:0 16px 44px rgba(56,189,248,.28);animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(129,140,248,.12),transparent 60%),var(--bg)}
+.card,.timeline-item{backdrop-filter:blur(4px)}
