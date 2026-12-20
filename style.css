@@ -53,3 +53,5 @@ h3{font-size:1.15rem;margin-bottom:.5rem}
   .nav.open{display:flex}
   .nav a{padding:.55rem 0}
 }
+
+.nav a.active { color: var(--accent); font-weight: 700; }

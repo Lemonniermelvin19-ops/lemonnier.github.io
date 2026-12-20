@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio professionnel de Melvin Lemonnier — étudiant en BTS SIO : projets d'école, stages et veille technologique." />
+  <meta name="description" content="Portfolio professionnel de Melvin Lemonnier — étudiant en BTS SIO option SISR." />
   <title>Melvin Lemonnier — Portfolio BTS SIO SISR</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="#accueil">Melvin<span>.</span></a>
+    <a class="logo" href="index.html">Melvin<span>.</span></a>
     <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
     <nav class="nav">
-      <a href="#accueil">Accueil</a>
-      <a href="#recherche">Je recherche</a>
-      <a href="#competences">Compétences</a>
-      <a href="#bts-sio">BTS SIO</a>
-      <a href="#projets">Projets d'école</a>
-      <a href="#stages">Stages</a>
-      <a href="#veille">Veille technologique</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" class="active">Accueil</a>
+      <a href="recherche.html">Je recherche</a>
+      <a href="competences.html">Compétences</a>
+      <a href="bts-sio.html">BTS SIO</a>
+      <a href="projets.html">Projets d'école</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html">Veille technologique</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
@@ -34,8 +34,8 @@
         mes expériences en stage et ma veille technologique.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projets">Voir mes projets</a>
-        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        <a class="btn btn-primary" href="projets.html">Voir mes projets</a>
+        <a class="btn btn-ghost" href="contact.html">Me contacter</a>
         <a class="btn btn-ghost" href="cv.html">Mon CV</a>
       </div>
       <!-- À compléter : option (SISR ou SLAM), école, ville, lien vers ton CV -->
@@ -46,327 +46,17 @@
       </ul>
     </section>
 
-    <!-- JE RECHERCHE -->
-    <section id="recherche" class="section">
-      <p class="eyebrow">Stage &amp; alternance</p>
-      <h2>Je recherche</h2>
-      <p class="section-intro">
-        Je suis situé dans le 77, à Villenoy et ses alentours.
-      </p>
-      <div class="grid grid-2">
-        <article class="card">
-          <span class="badge">Cette année</span>
-          <h3>Stage de 5 semaines</h3>
-          <p>
-            Je recherche un stage de <strong>5 semaines consécutives</strong> en administration
-            système et sécurité réseau, à terminer <strong>avant fin avril</strong>.
-          </p>
-          <ul class="tags"><li>Technicien systèmes et réseaux</li><li>Support informatique</li><li>Administration junior</li></ul>
-          <a class="card-link" href="#contact">Me proposer un stage →</a>
-        </article>
-        <article class="card">
-          <span class="badge">L'année prochaine</span>
-          <h3>Alternance dès septembre</h3>
-          <p>
-            Je recherche une alternance à partir de <strong>septembre</strong>, au rythme de
-            <strong>3 jours en entreprise / 2 jours en CFA</strong>, dans les systèmes,
-            les réseaux et la cybersécurité.
-          </p>
-          <ul class="tags"><li>Villenoy (77)</li><li>Seine-et-Marne et alentours</li></ul>
-          <a class="card-link" href="#contact">Me proposer une alternance →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- BTS SIO -->
-    <section id="bts-sio" class="section">
-      <p class="eyebrow">Ma formation</p>
-      <h2>Le BTS SIO, c'est quoi ?</h2>
-      <p class="lead">
-        Le BTS SIO est une formation de niveau Bac+2 qui prépare aux métiers de l'informatique.
-        Il propose deux spécialités : SISR, orientée vers l'administration des systèmes, des réseaux
-        et la cybersécurité, et SLAM, spécialisée dans le développement d'applications et de logiciels.
-        J'ai choisi l'option SISR, car elle correspond à mon intérêt pour les réseaux, les systèmes
-        et la sécurité informatique, tout en me permettant d'acquérir des compétences essentielles
-        pour administrer et protéger les infrastructures informatiques.
-      </p>
-      <div class="grid grid-2">
-        <article class="card">
-          <span class="badge">Mon option</span>
-          <h3>Option SISR</h3>
-          <p>Solutions d'Infrastructure, Systèmes et Réseaux : administration des systèmes et des réseaux, et cybersécurité des infrastructures informatiques.</p>
-        </article>
-        <article class="card">
-          <h3>Option SLAM</h3>
-          <p>Solutions Logicielles et Applications Métiers : conception et développement d'applications web, mobiles et de bases de données.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- COMPÉTENCES -->
-    <section id="competences" class="section">
-      <p class="eyebrow">Savoir-faire</p>
-      <h2>Mes compétences</h2>
-      <div class="grid grid-2">
-        <article class="card">
-          <h3>Réseaux</h3>
-          <p>Adressage IP, DHCP, DNS, routage, VLAN, VPN (OpenVPN), pare-feux pfSense, protocoles réseau.</p>
-          <ul class="tags"><li>IP</li><li>DHCP</li><li>DNS</li><li>VLAN</li><li>Routage</li><li>Pare-feux</li></ul>
-        </article>
-        <article class="card">
-          <h3>Systèmes</h3>
-          <p>Windows Server 2022, Active Directory (AD DS), gestion des utilisateurs et des droits, Linux, déploiement de postes de travail.</p>
-          <ul class="tags"><li>Windows Server</li><li>Active Directory</li><li>Linux</li><li>SLMGR</li></ul>
-        </article>
-        <article class="card">
-          <h3>Outils &amp; virtualisation</h3>
-          <p>Gestion de parc et incidents avec GLPI, machines virtuelles VirtualBox et Proxmox, déploiement de Raspberry Pi (FreeRDP).</p>
-          <ul class="tags"><li>GLPI</li><li>Proxmox</li><li>VirtualBox</li><li>Raspberry Pi</li><li>FreeRDP</li></ul>
-        </article>
-        <article class="card">
-          <h3>Cybersécurité &amp; analyse réseau</h3>
-          <p>Bonnes pratiques de sécurité, analyse de trafic et simulation d'infrastructures réseau.</p>
-          <ul class="tags"><li>Wireshark</li><li>Nmap</li><li>Packet Tracer</li><li>Draw.io</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROJETS D'ÉCOLE -->
-    <section id="projets" class="section">
-      <p class="eyebrow">À l'école</p>
-      <h2>Mes projets d'école</h2>
-      <p class="section-intro">Les projets réalisés pendant ma formation à l'IMCP, de la conception de solutions innovantes à l'administration d'infrastructures réseau.</p>
-      <div class="grid grid-2">
-        <article class="card project">
-          <span class="badge">Projet de groupe · IMCP</span>
-          <h3>NovaTech — Lunettes intelligentes</h3>
-          <p>
-            Dans le cadre de ma formation à l'IMCP, j'ai contribué à la réalisation d'un projet
-            de groupe visant à concevoir des lunettes intelligentes innovantes. Baptisé NovaTech,
-            ce projet avait pour ambition d'améliorer la qualité de vie des utilisateurs en
-            proposant des fonctionnalités d'assistance adaptées aux besoins du quotidien.
-          </p>
-          <p style="margin-top:.8rem">
-            La solution développée intégrait des usages variés, allant de l'accompagnement médical
-            à l'amélioration du confort personnel, tout en exploitant les possibilités offertes
-            par les technologies connectées modernes. Ce projet m'a permis de renforcer mes
-            compétences en gestion de projet, travail d'équipe et conception de solutions innovantes.
-          </p>
-          <ul class="tags"><li>Gestion de projet</li><li>Travail d'équipe</li><li>Technologies connectées</li><li>Conception innovante</li></ul>
-        </article>
-        <article class="card project">
-          <span class="badge">Projet E6 · 2<sup>e</sup> année BTS SIO SISR</span>
-          <h3>Projet E6 — Mise en place d'une infrastructure réseau</h3>
-          <p>
-            Dans le cadre de ma deuxième année de BTS SIO, j'ai réalisé un projet E6 ayant pour
-            objectif de mettre en place et de configurer une infrastructure réseau complète.
-            Ce projet m'a permis de travailler sur Windows Server, pfSense, Proxmox et GLPI.
-          </p>
-          <p style="margin-top:.8rem">
-            <strong>Objectif :</strong> concevoir une infrastructure réseau fonctionnelle, sécurisée
-            et organisée, en respectant un schéma réseau défini au préalable.
-          </p>
-          <h4 class="missions-title">Missions réalisées</h4>
-          <ol class="missions">
-            <li>
-              <strong>Windows Server 2022</strong> — installation, configuration initiale du serveur
-              et mise en place des services nécessaires au fonctionnement de l'infrastructure.
-            </li>
-            <li>
-              <strong>GLPI</strong> — installation et configuration de l'outil pour la gestion du parc
-              informatique, découverte des fonctionnalités de gestion des équipements et des incidents.
-            </li>
-            <li>
-              <strong>VPN OpenVPN</strong> — installation et configuration d'OpenVPN sur les routeurs
-              pfSense, mise en place d'un accès VPN sécurisé, vérification et tests de la connexion à distance.
-            </li>
-            <li>
-              <strong>VLAN</strong> — création des VLAN sur pfSense et configuration sur Proxmox,
-              organisation des différents réseaux conformément au schéma réseau et vérification
-              de la communication entre les équipements.
-            </li>
-            <li>
-              <strong>Schéma réseau sur Draw.io</strong> — conception du schéma de l'infrastructure
-              (serveurs, routeurs, machines virtuelles et réseaux), identification des VLAN et des
-              connexions, mise au propre pour correspondre à l'infrastructure mise en place.
-            </li>
-          </ol>
-          <ul class="tags"><li>Windows Server 2022</li><li>pfSense</li><li>Proxmox</li><li>GLPI</li><li>OpenVPN</li><li>VLAN</li><li>Draw.io</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- STAGES -->
-    <section id="stages" class="section">
-      <p class="eyebrow">En entreprise</p>
-      <h2>Mes stages</h2>
-      <p class="section-intro">Mes expériences professionnelles en informatique : support technique, maintenance, réseaux et installation de postes de travail.</p>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-date">Mars – avril 2026 · Paris 1<sup>er</sup></p>
-          <h3>Technicien informatique (stage) — GEFOR</h3>
-          <p style="margin-top:.4rem">
-            Missions en administration des systèmes et réseaux et en support informatique,
-            au service des utilisateurs et de l'infrastructure.
-          </p>
-          <ul class="missions">
-            <li><strong>Gestion du parc avec GLPI :</strong> inventaire et suivi du matériel (ordinateurs, moniteurs, Raspberry Pi), diagnostic et résolution de problèmes techniques, notamment sur tablettes, recherche et recommandation de matériel adapté aux besoins des utilisateurs.</li>
-            <li><strong>Virtualisation et administration système :</strong> formations techniques, création de machines virtuelles sous VirtualBox, mise en place d'une infrastructure Active Directory (rôles AD DS et DHCP), intégration de postes au domaine et gestion des licences Windows via SLMGR.</li>
-            <li><strong>Déploiement de Raspberry Pi :</strong> préparation des cartes SD avec Raspberry Pi Imager, installation du système d'exploitation, configuration de FreeRDP et de raccourcis de connexion à distance, gestion des mises à jour système et logicielles.</li>
-            <li><strong>Support technique de niveau 1 :</strong> résolution d'incidents réseau, installation et configuration de logiciels, gestion des partages de fichiers et paramétrage de postes de travail.</li>
-          </ul>
-          <p style="margin-top:.8rem">
-            <strong>Compétences développées :</strong> réseaux (IP, DHCP, DNS, routage, pare-feux),
-            administration Windows et Linux, cybersécurité et analyse réseau avec Nmap et Wireshark,
-            simulation et conception d'infrastructures réseau avec Packet Tracer.
-          </p>
-          <ul class="tags"><li>GLPI</li><li>Active Directory</li><li>VirtualBox</li><li>Raspberry Pi</li><li>FreeRDP</li><li>Support niveau 1</li></ul>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-date">Janvier – février 2025 · Villers-Cotterêts (02)</p>
-          <h3>Technicien de maintenance (stage) — L'AS Motors</h3>
-          <ul class="missions">
-            <li>Maintenance informatique sur Mac, PC et tablettes</li>
-            <li>Diagnostic de matériels techniques : détection de pannes, recherche de solutions, mises à jour et changement de matériels</li>
-            <li>Intégration dans une équipe de deux salariés</li>
-          </ul>
-          <ul class="tags"><li>Maintenance</li><li>Diagnostic</li><li>Mac / PC / tablettes</li></ul>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-date">2022 – 2024 · Provins (77) · 3 stages de 6 semaines</p>
-          <h3>Technicien informatique (stages) — EFFA</h3>
-          <ul class="missions">
-            <li>Appui à la maintenance de matériels électriques et informatiques</li>
-            <li>Câblage de matériels électroménagers</li>
-            <li>Installation de postes internet et raccordements fibre optique</li>
-            <li>Participation à l'installation de réseaux informatiques et de solutions de maison connectée (caméras, éclairage intelligent)</li>
-            <li>Intégration dans une équipe de 5 à 6 salariés</li>
-          </ul>
-          <ul class="tags"><li>Réseaux informatiques</li><li>Fibre optique</li><li>Maison connectée</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- VEILLE TECHNOLOGIQUE -->
-    <section id="veille" class="section">
-      <p class="eyebrow">Rester à jour</p>
-      <h2>🔎 Ma veille technologique</h2>
-      <p class="lead">
-        Dans le cadre de ma formation en BTS SIO option SISR, j'assure une veille technologique
-        régulière afin de suivre les évolutions du secteur informatique, notamment dans les domaines
-        des réseaux, de la cybersécurité, du cloud computing et de l'intelligence artificielle.
-      </p>
-      <div class="grid grid-2">
-        <article class="card">
-          <span class="badge">Source · Actualités tech</span>
-          <h3>BFM Business — Tech &amp; Co</h3>
-          <p>
-            Je m'informe sur des actualités récentes à travers des sources comme BFM Business
-            (Tech &amp; Co), qui traite des innovations liées à l'IA, aux data centers et aux
-            infrastructures numériques, ainsi que leurs impacts sur les systèmes et réseaux.
-            Ces évolutions montrent l'importance croissante de la performance, de la sécurité
-            et de la gestion des données dans les infrastructures modernes.
-          </p>
-          <p class="meta">📰 Médias spécialisés — source d'actualités économiques et technologiques.</p>
-          <a class="card-link" href="https://www.bfmtv.com/economie/" target="_blank" rel="noopener">bfmtv.com/economie →</a>
-          <ul class="tags"><li>Intelligence artificielle</li><li>Data centers</li><li>Infrastructures numériques</li></ul>
-        </article>
-        <article class="card">
-          <span class="badge">Source · Cybersécurité</span>
-          <h3>Micode — YouTube</h3>
-          <p>
-            Je complète également ma veille avec la chaîne YouTube Micode, qui aborde la
-            cybersécurité, les failles systèmes et les enjeux du numérique à travers des
-            exemples concrets.
-          </p>
-          <p class="meta">🎥 Chaîne YouTube spécialisée en informatique, cybersécurité et vulgarisation technologique.</p>
-          <a class="card-link" href="https://www.youtube.com/@Micode" target="_blank" rel="noopener">youtube.com/@Micode →</a>
-          <ul class="tags"><li>Cybersécurité</li><li>Failles systèmes</li><li>Enjeux du numérique</li></ul>
-        </article>
-      </div>
-      <p style="margin-top:1.8rem;color:var(--muted);max-width:44rem">
-        Cette veille me permet de suivre les évolutions technologiques comme la 5G, l'intelligence
-        artificielle et le cloud, ainsi que les évolutions des infrastructures réseau, des protocoles
-        et des solutions de sécurité.
-      </p>
-
-      <h3 style="margin-top:2.2rem">Sujets récents suivis</h3>
+    <!-- EXPLORER -->
+    <section class="section">
+      <p class="eyebrow">Explorer mon portfolio</p>
+      <h2>Découvrir</h2>
       <div class="grid grid-3">
-        <article class="card">
-          <span class="badge">Cybersécurité · 15 décembre 2026</span>
-          <h3>NIS2 : la France adopte sa loi cybersécurité</h3>
-          <p>
-            Le Parlement a adopté la loi « Résilience », qui transpose la directive européenne NIS2.
-            Environ 18 000 organisations françaises devront mieux protéger leurs réseaux et signaler
-            les incidents importants à l'ANSSI sous 24 heures, puis 72 heures.
-          </p>
-          <p style="margin-top:.6rem"><strong>Ce que je retiens :</strong> la cybersécurité devient une obligation légale pour beaucoup d'entreprises, donc un vrai besoin en techniciens réseaux et sécurité.</p>
-          <a class="card-link" href="https://www.ouitec.fr/actualites/nis2-en-france-la-loi-est-votee-ou-en-sommes-nous/" target="_blank" rel="noopener">Lire l'article →</a>
-        </article>
-        <article class="card">
-          <span class="badge">IA &amp; data centers · 8 décembre 2026</span>
-          <h3>Les méga data centers IA se multiplient en France</h3>
-          <p>
-            De grands projets de centres de données pour l'intelligence artificielle sont annoncés
-            partout en France, y compris en Seine-et-Marne. Ils demandent énormément d'électricité
-            et des infrastructures réseau très performantes.
-          </p>
-          <p style="margin-top:.6rem"><strong>Ce que je retiens :</strong> derrière l'IA, il y a des serveurs, des réseaux et de la sécurité à administrer : c'est exactement le métier SISR.</p>
-          <a class="card-link" href="https://techpi.fr/carte-data-centers-france-projets-ia/" target="_blank" rel="noopener">Lire l'article →</a>
-        </article>
-        <article class="card">
-          <span class="badge">5G &amp; IA · 3 décembre 2026</span>
-          <h3>L'IA améliore les débits 5G en Île-de-France</h3>
-          <p>
-            Bouygues Telecom et Ericsson ont testé une fonctionnalité d'intelligence artificielle
-            sur le réseau 5G en Île-de-France : les débits ont augmenté de 13 % en moyenne,
-            grâce à une simple mise à jour logicielle. Déploiement national prévu en 2027.
-          </p>
-          <p style="margin-top:.6rem"><strong>Ce que je retiens :</strong> les réseaux deviennent « intelligents » et s'optimisent par logiciel, sans changer le matériel.</p>
-          <a class="card-link" href="https://www.ericsson.com/fr/press-releases/3/2026/bouygues-telecom-and-ericsson-bring-ai-into-mobile-networks" target="_blank" rel="noopener">Lire l'article →</a>
-        </article>
-      </div>
-      <ul class="tags">
-        <li>Réseaux</li><li>Cybersécurité</li><li>Cloud computing</li>
-        <li>Intelligence artificielle</li><li>5G</li><li>Protocoles réseau</li><li>Solutions de sécurité</li>
-      </ul>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <p class="eyebrow">Contact</p>
-      <h2>Travaillons ensemble</h2>
-      <p>
-        Je recherche un stage de cinq semaines consécutives en administration système
-        et sécurité réseau. Une question ou une opportunité ? Contacte-moi directement
-        ou télécharge mon CV.
-      </p>
-      <div class="grid grid-3 contact-cards">
-        <article class="card">
-          <span class="badge">E-mail</span>
-          <h3><a href="mailto:lemonniermelvin19@gmail.com">lemonniermelvin19@gmail.com</a></h3>
-          <p>Réponse rapide par e-mail.</p>
-        </article>
-        <article class="card">
-          <span class="badge">Téléphone</span>
-          <h3><a href="tel:+33783615790">07 83 61 57 90</a></h3>
-          <p>Appelle-moi ou laisse-moi un message.</p>
-        </article>
-        <article class="card">
-          <span class="badge">CV</span>
-          <h3>Melvin Lemonnier</h3>
-          <p>Technicien Systèmes et Réseaux — BTS SIO option SISR.</p>
-          <a class="card-link" href="cv.html">Voir mon CV en ligne →</a>
-        </article>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:lemonniermelvin19@gmail.com">M'envoyer un e-mail</a>
-        <a class="btn btn-ghost" href="tel:+33783615790">07 83 61 57 90</a>
-        <a class="btn btn-ghost" href="cv.html">Voir mon CV</a>
-        <a class="btn btn-ghost" href="https://github.com/Lemonniermelvin19-ops" target="_blank" rel="noopener">GitHub</a>
+        <article class="card"><h3>Je recherche</h3><p>Un stage de 5 semaines cette année, puis une alternance dès septembre. Villenoy (77) et alentours.</p><a class="card-link" href="recherche.html">Voir la page →</a></article>
+        <article class="card"><h3>Mes compétences</h3><p>Réseaux, systèmes, outils de virtualisation et cybersécurité.</p><a class="card-link" href="competences.html">Voir la page →</a></article>
+        <article class="card"><h3>Le BTS SIO</h3><p>Ma formation Bac+2 et pourquoi j'ai choisi l'option SISR.</p><a class="card-link" href="bts-sio.html">Voir la page →</a></article>
+        <article class="card"><h3>Mes projets d'école</h3><p>NovaTech, les lunettes intelligentes, et mon projet E6 d'infrastructure réseau.</p><a class="card-link" href="projets.html">Voir la page →</a></article>
+        <article class="card"><h3>Mes stages</h3><p>GEFOR, L'AS Motors et EFFA : mes expériences en entreprise.</p><a class="card-link" href="stages.html">Voir la page →</a></article>
+        <article class="card"><h3>Ma veille technologique</h3><p>Réseaux, cybersécurité, cloud et IA, avec des sujets récents datés.</p><a class="card-link" href="veille.html">Voir la page →</a></article>
       </div>
     </section>
   </main>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio professionnel de Melvin Lemonnier — étudiant en BTS SIO option SISR." />
+  <title>Mes projets d'école — Melvin Lemonnier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Melvin<span>.</span></a>
+    <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="recherche.html">Je recherche</a>
+      <a href="competences.html">Compétences</a>
+      <a href="bts-sio.html">BTS SIO</a>
+      <a href="projets.html" class="active">Projets d'école</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html">Veille technologique</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PROJETS D'ÉCOLE -->
+    <section id="projets" class="section">
+      <p class="eyebrow">À l'école</p>
+      <h2>Mes projets d'école</h2>
+      <p class="section-intro">Les projets réalisés pendant ma formation à l'IMCP, de la conception de solutions innovantes à l'administration d'infrastructures réseau.</p>
+      <div class="grid grid-2">
+        <article class="card project">
+          <span class="badge">Projet de groupe · IMCP</span>
+          <h3>NovaTech — Lunettes intelligentes</h3>
+          <p>
+            Dans le cadre de ma formation à l'IMCP, j'ai contribué à la réalisation d'un projet
+            de groupe visant à concevoir des lunettes intelligentes innovantes. Baptisé NovaTech,
+            ce projet avait pour ambition d'améliorer la qualité de vie des utilisateurs en
+            proposant des fonctionnalités d'assistance adaptées aux besoins du quotidien.
+          </p>
+          <p style="margin-top:.8rem">
+            La solution développée intégrait des usages variés, allant de l'accompagnement médical
+            à l'amélioration du confort personnel, tout en exploitant les possibilités offertes
+            par les technologies connectées modernes. Ce projet m'a permis de renforcer mes
+            compétences en gestion de projet, travail d'équipe et conception de solutions innovantes.
+          </p>
+          <ul class="tags"><li>Gestion de projet</li><li>Travail d'équipe</li><li>Technologies connectées</li><li>Conception innovante</li></ul>
+        </article>
+        <article class="card project">
+          <span class="badge">Projet E6 · 2<sup>e</sup> année BTS SIO SISR</span>
+          <h3>Projet E6 — Mise en place d'une infrastructure réseau</h3>
+          <p>
+            Dans le cadre de ma deuxième année de BTS SIO, j'ai réalisé un projet E6 ayant pour
+            objectif de mettre en place et de configurer une infrastructure réseau complète.
+            Ce projet m'a permis de travailler sur Windows Server, pfSense, Proxmox et GLPI.
+          </p>
+          <p style="margin-top:.8rem">
+            <strong>Objectif :</strong> concevoir une infrastructure réseau fonctionnelle, sécurisée
+            et organisée, en respectant un schéma réseau défini au préalable.
+          </p>
+          <h4 class="missions-title">Missions réalisées</h4>
+          <ol class="missions">
+            <li>
+              <strong>Windows Server 2022</strong> — installation, configuration initiale du serveur
+              et mise en place des services nécessaires au fonctionnement de l'infrastructure.
+            </li>
+            <li>
+              <strong>GLPI</strong> — installation et configuration de l'outil pour la gestion du parc
+              informatique, découverte des fonctionnalités de gestion des équipements et des incidents.
+            </li>
+            <li>
+              <strong>VPN OpenVPN</strong> — installation et configuration d'OpenVPN sur les routeurs
+              pfSense, mise en place d'un accès VPN sécurisé, vérification et tests de la connexion à distance.
+            </li>
+            <li>
+              <strong>VLAN</strong> — création des VLAN sur pfSense et configuration sur Proxmox,
+              organisation des différents réseaux conformément au schéma réseau et vérification
+              de la communication entre les équipements.
+            </li>
+            <li>
+              <strong>Schéma réseau sur Draw.io</strong> — conception du schéma de l'infrastructure
+              (serveurs, routeurs, machines virtuelles et réseaux), identification des VLAN et des
+              connexions, mise au propre pour correspondre à l'infrastructure mise en place.
+            </li>
+          </ol>
+          <ul class="tags"><li>Windows Server 2022</li><li>pfSense</li><li>Proxmox</li><li>GLPI</li><li>OpenVPN</li><li>VLAN</li><li>Draw.io</li></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Melvin Lemonnier — Portfolio BTS SIO. Hébergé sur GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

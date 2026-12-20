@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio professionnel de Melvin Lemonnier — étudiant en BTS SIO option SISR." />
+  <title>Mes stages — Melvin Lemonnier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Melvin<span>.</span></a>
+    <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="recherche.html">Je recherche</a>
+      <a href="competences.html">Compétences</a>
+      <a href="bts-sio.html">BTS SIO</a>
+      <a href="projets.html">Projets d'école</a>
+      <a href="stages.html" class="active">Stages</a>
+      <a href="veille.html">Veille technologique</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- STAGES -->
+    <section id="stages" class="section">
+      <p class="eyebrow">En entreprise</p>
+      <h2>Mes stages</h2>
+      <p class="section-intro">Mes expériences professionnelles en informatique : support technique, maintenance, réseaux et installation de postes de travail.</p>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Mars – avril 2026 · Paris 1<sup>er</sup></p>
+          <h3>Technicien informatique (stage) — GEFOR</h3>
+          <p style="margin-top:.4rem">
+            Missions en administration des systèmes et réseaux et en support informatique,
+            au service des utilisateurs et de l'infrastructure.
+          </p>
+          <ul class="missions">
+            <li><strong>Gestion du parc avec GLPI :</strong> inventaire et suivi du matériel (ordinateurs, moniteurs, Raspberry Pi), diagnostic et résolution de problèmes techniques, notamment sur tablettes, recherche et recommandation de matériel adapté aux besoins des utilisateurs.</li>
+            <li><strong>Virtualisation et administration système :</strong> formations techniques, création de machines virtuelles sous VirtualBox, mise en place d'une infrastructure Active Directory (rôles AD DS et DHCP), intégration de postes au domaine et gestion des licences Windows via SLMGR.</li>
+            <li><strong>Déploiement de Raspberry Pi :</strong> préparation des cartes SD avec Raspberry Pi Imager, installation du système d'exploitation, configuration de FreeRDP et de raccourcis de connexion à distance, gestion des mises à jour système et logicielles.</li>
+            <li><strong>Support technique de niveau 1 :</strong> résolution d'incidents réseau, installation et configuration de logiciels, gestion des partages de fichiers et paramétrage de postes de travail.</li>
+          </ul>
+          <p style="margin-top:.8rem">
+            <strong>Compétences développées :</strong> réseaux (IP, DHCP, DNS, routage, pare-feux),
+            administration Windows et Linux, cybersécurité et analyse réseau avec Nmap et Wireshark,
+            simulation et conception d'infrastructures réseau avec Packet Tracer.
+          </p>
+          <ul class="tags"><li>GLPI</li><li>Active Directory</li><li>VirtualBox</li><li>Raspberry Pi</li><li>FreeRDP</li><li>Support niveau 1</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">Janvier – février 2025 · Villers-Cotterêts (02)</p>
+          <h3>Technicien de maintenance (stage) — L'AS Motors</h3>
+          <ul class="missions">
+            <li>Maintenance informatique sur Mac, PC et tablettes</li>
+            <li>Diagnostic de matériels techniques : détection de pannes, recherche de solutions, mises à jour et changement de matériels</li>
+            <li>Intégration dans une équipe de deux salariés</li>
+          </ul>
+          <ul class="tags"><li>Maintenance</li><li>Diagnostic</li><li>Mac / PC / tablettes</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">2022 – 2024 · Provins (77) · 3 stages de 6 semaines</p>
+          <h3>Technicien informatique (stages) — EFFA</h3>
+          <ul class="missions">
+            <li>Appui à la maintenance de matériels électriques et informatiques</li>
+            <li>Câblage de matériels électroménagers</li>
+            <li>Installation de postes internet et raccordements fibre optique</li>
+            <li>Participation à l'installation de réseaux informatiques et de solutions de maison connectée (caméras, éclairage intelligent)</li>
+            <li>Intégration dans une équipe de 5 à 6 salariés</li>
+          </ul>
+          <ul class="tags"><li>Réseaux informatiques</li><li>Fibre optique</li><li>Maison connectée</li></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Melvin Lemonnier — Portfolio BTS SIO. Hébergé sur GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
