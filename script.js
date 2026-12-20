@@ -74,7 +74,7 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     currentX += (targetX - currentX) * 0.12;
     currentY += (targetY - currentY) * 0.12;
     const eyeX = (currentX * 15).toFixed(2);
-    const eyeY = (currentY * 10).toFixed(2);
+    const eyeY = (currentY * 6).toFixed(2);
     eyes.forEach((eye) => {
       eye.style.setProperty("--eye-move", `translate(${eyeX}px, ${eyeY}px)`);
       if (!cat.classList.contains("blink")) {
@@ -189,17 +189,17 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       targetX = Math.sin(t * 0.9) * 0.85;
       targetY = Math.sin(t * 1.7) * 0.45;
     }
-    currentX += (targetX - currentX) * 0.14;
-    currentY += (targetY - currentY) * 0.14;
-    const eyeX = (currentX * 14).toFixed(2);
-    const eyeY = (currentY * 10).toFixed(2);
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    const eyeX = (currentX * 8).toFixed(2);
+    const eyeY = (currentY * 6).toFixed(2);
     dogs.forEach((dog) => {
       dog.querySelectorAll(".dog-eye").forEach((eye) => {
         eye.style.setProperty("--eye-move", `translate(${eyeX}px, ${eyeY}px)`);
         if (!dog.classList.contains("blink")) eye.style.transform = `translate(${eyeX}px, ${eyeY}px)`;
       });
       const head = dog.querySelector(".dog-head");
-      if (head) head.style.transform = `translate(${(currentX * 9).toFixed(2)}px, ${(currentY * 6).toFixed(2)}px) rotate(${(currentX * 9).toFixed(2)}deg)`;
+      if (head) head.style.transform = `translate(${(currentX * 5).toFixed(2)}px, ${(currentY * 4).toFixed(2)}px) rotate(${(currentX * 5).toFixed(2)}deg)`;
     });
     requestAnimationFrame(animateDog);
   })();
