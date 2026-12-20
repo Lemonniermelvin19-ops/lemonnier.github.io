@@ -112,3 +112,26 @@ body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),tra
 .cat-ear-right{transform-origin:20% 100%;animation:earWiggleR 3.2s ease-in-out infinite}
 @keyframes earWiggleL{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-9deg)}90%{transform:rotate(5deg)}94%{transform:rotate(-4deg)}}
 @keyframes earWiggleR{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}74%{transform:rotate(4deg)}}
+
+/* ===== Chien assistant animé, présent sur toutes les pages ===== */
+.dogbot{width:185px;height:185px;margin-bottom:1.4rem;filter:drop-shadow(0 16px 34px rgba(56,189,248,.30));animation:floaty 4.5s ease-in-out infinite;cursor:pointer}
+.dog-head{transform-origin:100px 110px;will-change:transform}
+.dog-eye{transform-box:fill-box;transform-origin:center;will-change:transform}
+.dog-tail{transform-origin:150px 150px;animation:tailWag .55s ease-in-out infinite alternate}
+@keyframes tailWag{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+.dog-tongue{transform-box:fill-box;transform-origin:top center;animation:tonguePant .8s ease-in-out infinite alternate}
+@keyframes tonguePant{from{transform:scaleY(.82)}to{transform:scaleY(1.08)}}
+.dog-ear{transform-box:fill-box}
+.dog-ear-left{transform-origin:top right;animation:earFlopL 2.8s ease-in-out infinite}
+.dog-ear-right{transform-origin:top left;animation:earFlopR 2.8s ease-in-out infinite}
+@keyframes earFlopL{0%,80%,100%{transform:rotate(14deg)}86%{transform:rotate(4deg)}92%{transform:rotate(20deg)}}
+@keyframes earFlopR{0%,55%,100%{transform:rotate(-14deg)}61%{transform:rotate(-4deg)}67%{transform:rotate(-20deg)}}
+.dogbot.blink .dog-eye{animation:dogBlink .22s ease}
+@keyframes dogBlink{0%,100%{transform:var(--eye-move,none) scaleY(1)}45%,55%{transform:var(--eye-move,none) scaleY(.08)}}
+#dog-assistant{position:fixed;right:16px;bottom:16px;z-index:60;width:112px;height:112px;cursor:pointer;filter:drop-shadow(0 14px 30px rgba(2,8,23,.55));animation:floaty 4.5s ease-in-out infinite}
+#dog-assistant .dogbot{width:112px;height:112px;margin:0;animation:none}
+#dog-bubble{position:fixed;right:132px;bottom:92px;z-index:61;max-width:210px;background:#fff;color:#0f172a;font-weight:700;font-size:.92rem;line-height:1.35;padding:.65rem .85rem;border-radius:16px 16px 4px 16px;box-shadow:0 14px 34px rgba(2,8,23,.4);opacity:0;transform:translateY(8px) scale(.95);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+#dog-bubble.show{opacity:1;transform:none}
+@media(max-width:640px){#dog-assistant{width:84px;height:84px;right:10px;bottom:10px}#dog-assistant .dogbot{width:84px;height:84px}#dog-bubble{right:100px;bottom:72px}}
+@media print{#dog-assistant,#dog-bubble{display:none}}
+@media (prefers-reduced-motion: reduce){.dogbot,#dog-assistant,.dog-tail,.dog-tongue,.dog-ear{animation:none}}
