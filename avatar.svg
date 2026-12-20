@@ -4,26 +4,42 @@
       <stop offset="0" stop-color="#38bdf8"/>
       <stop offset="1" stop-color="#818cf8"/>
     </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2b47"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
   </defs>
-  <circle cx="100" cy="100" r="96" fill="#111c33"/>
+  <circle cx="100" cy="100" r="96" fill="#0f172a"/>
   <circle cx="100" cy="100" r="96" fill="none" stroke="url(#g)" stroke-width="5"/>
+  <!-- antenne -->
+  <line x1="100" y1="34" x2="100" y2="52" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="30" r="8" fill="#38bdf8"/>
+  <circle cx="100" cy="30" r="13" fill="none" stroke="#38bdf8" stroke-width="2" opacity=".45"/>
+  <!-- oreilles de chat robot -->
+  <path d="M48 78 L40 38 L82 56 Z" fill="url(#face)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M152 78 L160 38 L118 56 Z" fill="url(#face)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M53 68 L49 48 L72 58 Z" fill="#f9a8d4"/>
+  <path d="M147 68 L151 48 L128 58 Z" fill="#f9a8d4"/>
   <!-- tête -->
-  <circle cx="100" cy="78" r="34" fill="#f2c9a4"/>
-  <!-- cheveux -->
-  <path d="M66 78c0-24 15-38 34-38s34 14 34 38c0 3-1 6-2 8-3-14-10-22-32-22s-29 8-32 22c-1-2-2-5-2-8z" fill="#2b2118"/>
-  <!-- yeux -->
-  <circle cx="87" cy="80" r="3.5" fill="#1f2937"/>
-  <circle cx="113" cy="80" r="3.5" fill="#1f2937"/>
-  <!-- sourire -->
-  <path d="M88 96c4 5 8 7 12 7s8-2 12-7" fill="none" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
-  <!-- épaules / sweat -->
-  <path d="M100 118c-30 0-52 16-58 42 14 10 34 16 58 16s44-6 58-16c-6-26-28-42-58-42z" fill="url(#g)"/>
-  <!-- col -->
-  <path d="M84 120c4 8 10 12 16 12s12-4 16-12l-6-4c-3 5-6 7-10 7s-7-2-10-7z" fill="#0f172a" opacity=".35"/>
-  <!-- badge réseau -->
-  <circle cx="152" cy="150" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-  <circle cx="152" cy="142" r="3.5" fill="#38bdf8"/>
-  <circle cx="142" cy="158" r="3.5" fill="#38bdf8"/>
-  <circle cx="162" cy="158" r="3.5" fill="#38bdf8"/>
-  <path d="M152 142 142 158M152 142l10 16M142 158h20" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="42" y="54" width="116" height="98" rx="42" fill="url(#face)" stroke="url(#g)" stroke-width="4"/>
+  <!-- écran visage -->
+  <rect x="56" y="68" width="88" height="70" rx="32" fill="#0b1220"/>
+  <!-- yeux mignons -->
+  <ellipse cx="82" cy="98" rx="8" ry="11" fill="#38bdf8"/>
+  <ellipse cx="118" cy="98" rx="8" ry="11" fill="#38bdf8"/>
+  <circle cx="85" cy="94" r="3" fill="#ffffff"/>
+  <circle cx="121" cy="94" r="3" fill="#ffffff"/>
+  <!-- joues roses -->
+  <ellipse cx="68" cy="116" rx="7" ry="4.5" fill="#f9a8d4" opacity=".85"/>
+  <ellipse cx="132" cy="116" rx="7" ry="4.5" fill="#f9a8d4" opacity=".85"/>
+  <!-- bouche chat -->
+  <path d="M92 114c3 4 6 5 8 5s5-1 8-5" fill="none" stroke="#e8edf7" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- moustaches -->
+  <path d="M58 108 44 104M58 118l-14 3M142 108l14-4M142 118l14 3" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+  <!-- petit corps -->
+  <path d="M72 156c8-6 18-9 28-9s20 3 28 9l6 22H66z" fill="url(#g)"/>
+  <circle cx="100" cy="166" r="5" fill="#ffffff" opacity=".9"/>
+  <!-- pattes -->
+  <ellipse cx="62" cy="170" rx="10" ry="8" fill="url(#face)" stroke="url(#g)" stroke-width="3"/>
+  <ellipse cx="138" cy="170" rx="10" ry="8" fill="url(#face)" stroke="url(#g)" stroke-width="3"/>
 </svg>
