@@ -105,65 +105,106 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
 
-// ===== Petit chiot qui dort, présent sur toutes les pages =====
+// ===== Petit serpent multicolore enroulé autour du cercle, sur toutes les pages =====
 (function () {
-  const puppySVG = `<svg class="puppy" viewBox="0 0 200 200" role="img" aria-label="Petit chiot qui dort">
-  <defs><linearGradient id="pupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs>
-  <circle cx="100" cy="100" r="96" fill="#0f172a"/>
-  <circle cx="100" cy="100" r="96" fill="none" stroke="url(#pupg)" stroke-width="5"/>
-  <g class="puppy-branch">
-    <path d="M18 176c46-12 104-14 164-6" fill="none" stroke="#7c4a21" stroke-width="13" stroke-linecap="round"/>
-    <path d="M18 173c46-12 104-14 164-6" fill="none" stroke="#9a6535" stroke-width="5" stroke-linecap="round"/>
-    <path d="M150 166c8-12 22-16 34-12-4 12-16 19-34 12z" fill="#34d399"/>
-    <path d="M34 170c-8-10-20-13-30-9 4 10 14 16 30 9z" fill="#34d399"/>
-    <circle cx="176" cy="150" r="6" fill="#6ee7b7"/><circle cx="22" cy="156" r="5" fill="#6ee7b7"/>
+  const snakeSVG = `<svg class="snake" viewBox="0 0 200 200" role="img" aria-label="Petit serpent multicolore enroulé autour du cercle">
+  <defs>
+    <linearGradient id="snakeg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f43f5e"/><stop offset=".25" stop-color="#f59e0b"/>
+      <stop offset=".5" stop-color="#22c55e"/><stop offset=".75" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="82" fill="#0f172a"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#1e2b47" stroke-width="3"/>
+  <!-- corps enroulé autour du cercle -->
+  <g class="snake-body">
+    <circle cx="100" cy="100" r="90" fill="none" stroke="url(#snakeg)" stroke-width="17" stroke-linecap="round" stroke-dasharray="505 62" transform="rotate(-38 100 100)"/>
+    <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-dasharray="4 26" opacity=".28" transform="rotate(-38 100 100)"/>
   </g>
-  <g class="puppy-body">
-    <path class="puppy-tail" d="M152 148c18-2 28-14 27-30" fill="none" stroke="#b07a45" stroke-width="11" stroke-linecap="round"/>
-    <ellipse cx="104" cy="146" rx="52" ry="30" fill="#e8b07d"/>
-    <ellipse cx="118" cy="152" rx="34" ry="20" fill="#f4c894"/>
-    <ellipse cx="66" cy="166" rx="17" ry="9" fill="#e8b07d"/>
-    <ellipse cx="140" cy="166" rx="17" ry="9" fill="#e8b07d"/>
-    <g class="puppy-head">
-      <ellipse class="puppy-ear puppy-ear-left" cx="44" cy="108" rx="15" ry="32" fill="#8a5a33"/>
-      <ellipse class="puppy-ear puppy-ear-right" cx="122" cy="104" rx="15" ry="30" fill="#8a5a33"/>
-      <ellipse cx="82" cy="112" rx="46" ry="40" fill="#e8b07d"/>
-      <ellipse cx="66" cy="92" rx="24" ry="17" fill="#f4c894"/>
-      <ellipse cx="92" cy="130" rx="27" ry="19" fill="#fff3e2"/>
-      <path class="puppy-eye-closed" d="M52 112c5 5 12 5 17 0M92 112c5 5 12 5 17 0" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
-      <g class="puppy-eye-open" opacity="0"><circle cx="60" cy="110" r="6" fill="#1f2937"/><circle cx="100" cy="110" r="6" fill="#1f2937"/><circle cx="62" cy="108" r="2" fill="#fff"/><circle cx="102" cy="108" r="2" fill="#fff"/></g>
-      <ellipse cx="48" cy="126" rx="7" ry="4.5" fill="#f9a8d4" opacity=".85"/>
-      <ellipse cx="92" cy="124" rx="11" ry="8" fill="#1f2937"/>
-      <path d="M92 132v5M92 137c-3 5-10 6-14 2M92 137c3 5 10 6 14 2" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+  <!-- queue -->
+  <path class="snake-tail" d="M168 158c14 8 24 6 30-4" fill="none" stroke="url(#snakeg)" stroke-width="11" stroke-linecap="round"/>
+  <!-- tête -->
+  <g class="snake-head">
+    <ellipse cx="142" cy="34" rx="27" ry="21" fill="url(#snakeg)" transform="rotate(24 142 34)"/>
+    <ellipse cx="132" cy="42" rx="15" ry="10" fill="#ffffff" opacity=".25" transform="rotate(24 132 42)"/>
+    <circle cx="134" cy="27" r="7.5" fill="#ffffff"/>
+    <circle cx="156" cy="36" r="7.5" fill="#ffffff"/>
+    <circle class="snake-pupil" cx="135" cy="28" r="3.8" fill="#111827"/>
+    <circle class="snake-pupil" cx="157" cy="37" r="3.8" fill="#111827"/>
+    <circle cx="136.5" cy="26.5" r="1.4" fill="#ffffff"/>
+    <circle cx="158.5" cy="35.5" r="1.4" fill="#ffffff"/>
+    <ellipse cx="124" cy="40" rx="6" ry="4" fill="#f9a8d4" opacity=".9"/>
+    <path d="M150 48c4 3 9 3 13 0" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+    <g class="snake-tongue">
+      <path d="M164 52c8 3 13 8 15 15M179 67l-7 2M179 67l1 8" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
     </g>
   </g>
-  <text class="zzz z1" x="128" y="66" font-size="22" font-weight="bold" fill="#7dd3fc" font-family="system-ui">Z</text>
-  <text class="zzz z2" x="146" y="48" font-size="17" font-weight="bold" fill="#a5b4fc" font-family="system-ui">Z</text>
-  <text class="zzz z3" x="160" y="34" font-size="13" font-weight="bold" fill="#c4b5fd" font-family="system-ui">Z</text>
+  <!-- étoiles -->
+  <text class="snake-star s1" x="58" y="82" font-size="17" fill="#fbbf24" font-family="system-ui">✦</text>
+  <text class="snake-star s2" x="118" y="118" font-size="13" fill="#67e8f9" font-family="system-ui">✦</text>
+  <text class="snake-star s3" x="76" y="138" font-size="11" fill="#f0abfc" font-family="system-ui">✦</text>
 </svg>`;
   const assistant = document.createElement("div");
   assistant.id = "dog-assistant";
-  assistant.title = "Chut... il dort. Clique pour le réveiller !";
-  assistant.innerHTML = puppySVG;
+  assistant.title = "Clique-moi !";
+  assistant.innerHTML = snakeSVG;
   const bubble = document.createElement("div");
   bubble.id = "dog-bubble";
   document.body.append(bubble, assistant);
-  let bubbleTimer, wakeTimer;
-  function say(text, ms) {
+  const phrases = [
+    "Ssssalut, moi c'est Pixel !",
+    "Je m'enroule autour de ton portfolio !",
+    "Mes couleurs changent tout le temps !",
+    "Tu cherches un stage ? Va voir « Je recherche » !",
+    "Clique sur Contact pour écrire à Melvin !",
+    "Ssssuper portfolio, non ?"
+  ];
+  let phraseIndex = 0, bubbleTimer;
+  function say(text) {
     bubble.textContent = text;
     bubble.classList.add("show");
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms || 3000);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 3400);
   }
-  setTimeout(() => say("Zzz... Pixel dort.", 3200), 1000);
+  setTimeout(() => say(phrases[0]), 900);
+  setInterval(() => { phraseIndex = (phraseIndex + 1) % phrases.length; say(phrases[phraseIndex]); }, 20000);
   assistant.addEventListener("click", () => {
-    assistant.classList.add("awake");
-    say("Ouaf ?! Ah, c'est toi ! Je retourne dormir...", 3200);
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    say(phrases[phraseIndex]);
     assistant.animate(
-      [{ transform: "translateY(0)" }, { transform: "translateY(-14px) rotate(-3deg)" }, { transform: "translateY(0)" }],
-      { duration: 500, easing: "ease-out" }
+      [{ transform: "rotate(0deg) scale(1)" },
+       { transform: "rotate(-7deg) scale(1.08)" },
+       { transform: "rotate(7deg) scale(1.08)" },
+       { transform: "rotate(0deg) scale(1)" }],
+      { duration: 620, easing: "ease-out" }
     );
-    clearTimeout(wakeTimer);
-    wakeTimer = setTimeout(() => assistant.classList.remove("awake"), 3200);
   });
+  // Les yeux du serpent suivent le curseur
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0, lastPointer = 0;
+  window.addEventListener("pointermove", (event) => {
+    lastPointer = Date.now();
+    const rect = assistant.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    const dist = Math.hypot(dx, dy) || 1;
+    const strength = Math.min(dist / 340, 1);
+    targetX = (dx / dist) * strength;
+    targetY = (dy / dist) * strength;
+  }, { passive: true });
+  (function animateSnake(now) {
+    if (Date.now() - lastPointer > 1800) {
+      const t = (now || 0) / 1000;
+      targetX = Math.sin(t * 0.9) * 0.85;
+      targetY = Math.sin(t * 1.7) * 0.45;
+    }
+    currentX += (targetX - currentX) * 0.1;
+    currentY += (targetY - currentY) * 0.1;
+    assistant.querySelectorAll(".snake-pupil").forEach((pupil) => {
+      pupil.style.transform = `translate(${(currentX * 3.2).toFixed(2)}px, ${(currentY * 2.6).toFixed(2)}px)`;
+    });
+    const head = assistant.querySelector(".snake-head");
+    if (head) head.style.transform = `translate(${(currentX * 4).toFixed(2)}px, ${(currentY * 3).toFixed(2)}px) rotate(${(currentX * 6).toFixed(2)}deg)`;
+    requestAnimationFrame(animateSnake);
+  })();
 })();
