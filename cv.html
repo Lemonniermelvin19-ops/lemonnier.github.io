@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="CV de Melvin Lemonnier — Technicien Systèmes et Réseaux, BTS SIO option SISR." />
   <title>CV — Melvin Lemonnier</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=13" />
   <style>
     .cv{max-width:880px;margin:0 auto;padding:2.5rem clamp(1rem,5vw,2rem) 4rem}
     .cv h1{font-size:clamp(2rem,5vw,3rem)}
@@ -27,10 +27,11 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">Melvin<span>.</span></a>
+    <a class="logo" href="index.html"><img class="logo-avatar" src="avatar.svg?v=13" alt="" />Melvin<span>.</span></a>
     <nav class="nav" style="display:flex">
       <a href="index.html">← Retour au portfolio</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="lettre.html">Lettre de motivation</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
@@ -51,6 +52,7 @@
     </ul>
     <div class="cv-actions">
       <button class="btn btn-primary" onclick="window.print()" style="cursor:pointer;font:inherit">Imprimer / enregistrer en PDF</button>
+      <a class="btn btn-ghost" href="lettre.html">Ma lettre de motivation</a>
       <a class="btn btn-ghost" href="index.html">Voir le portfolio</a>
     </div>
 
@@ -160,6 +162,6 @@
   <footer class="site-footer">
     <p>© <span id="year"></span> Melvin Lemonnier — <a href="index.html">Retour au portfolio</a></p>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

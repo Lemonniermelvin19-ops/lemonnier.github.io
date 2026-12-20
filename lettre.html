@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lettre de motivation de Melvin Lemonnier — étudiant en BTS SIO option SISR au CFA IMCP." />
+  <title>Lettre de motivation — Melvin Lemonnier</title>
+  <link rel="stylesheet" href="style.css?v=13" />
+  <style>
+    .lettre{max-width:820px;margin:0 auto;padding:2.5rem clamp(1rem,5vw,2rem) 4rem}
+    .lettre h1{font-size:clamp(2rem,5vw,3rem)}
+    .lettre .role{font-size:1.15rem;color:var(--accent);font-weight:700}
+    .lettre .texte{margin-top:2.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.4rem)}
+    .lettre .texte p{color:var(--muted);margin-bottom:1.1rem}
+    .lettre .texte p:first-child{color:var(--text);font-weight:700}
+    .lettre .signature{color:var(--text)!important;font-weight:700;font-size:1.1rem}
+    .lettre-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+    @media print{
+      body{background:#fff;color:#111}
+      .site-header,.lettre-actions,.site-footer,.hero-tags{display:none}
+      .lettre .texte{background:#fff;border:none;padding:0}
+      .lettre .texte p{color:#222}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html"><img class="logo-avatar" src="avatar.svg?v=13" alt="" />Melvin<span>.</span></a>
+    <nav class="nav" style="display:flex">
+      <a href="index.html">← Retour au portfolio</a>
+      <a href="cv.html">Mon CV</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="lettre">
+    <p class="eyebrow">Lettre de motivation</p>
+    <h1>Melvin Lemonnier</h1>
+    <p class="role">Étudiant en BTS SIO option SISR — CFA IMCP</p>
+    <ul class="hero-tags">
+      <li><a href="mailto:lemonniermelvin19@gmail.com">lemonniermelvin19@gmail.com</a></li>
+      <li><a href="tel:+33783615790">07 83 61 57 90</a></li>
+      <li>Villenoy (77) et alentours</li>
+    </ul>
+    <div class="lettre-actions">
+      <button class="btn btn-primary" onclick="window.print()" style="cursor:pointer;font:inherit">Imprimer / enregistrer en PDF</button>
+      <a class="btn btn-ghost" href="cv.html">Voir mon CV</a>
+      <a class="btn btn-ghost" href="index.html">Voir le portfolio</a>
+    </div>
+
+    <div class="texte">
+      <p>Madame, Monsieur,</p>
+      <p>
+        Actuellement étudiant en BTS Services Informatiques aux Organisations, je souhaite vous proposer
+        ma candidature afin d'intégrer votre entreprise et mettre à profit mes compétences en informatique.
+      </p>
+      <p>
+        Au cours de ma formation et de mes stages, j'ai acquis de solides bases techniques, notamment dans
+        la configuration des systèmes Windows. Je suis capable d'installer un système d'exploitation,
+        de configurer les paramètres essentiels, d'effectuer les mises à jour, d'installer des logiciels
+        et d'assurer la maintenance de base d'un poste informatique. Je maîtrise également la gestion des
+        utilisateurs (création de comptes, gestion des droits d'accès, paramétrage des profils) ainsi que
+        les opérations courantes telles que le dépannage, la détection de pannes et la résolution de
+        problèmes techniques.
+      </p>
+      <p>
+        Je possède aussi les connaissances fondamentales indispensables en informatique : notions de réseaux,
+        configuration simple de routeurs ou de postes en réseau, bases en cybersécurité, ainsi que
+        l'utilisation d'environnements Windows et Mac. Rigoureux et méthodique, je veille toujours à
+        respecter les procédures et à travailler de manière organisée.
+      </p>
+      <p>
+        Motivé, sérieux et doté d'un bon esprit d'équipe, je souhaite aujourd'hui mettre mes compétences
+        au service de votre entreprise tout en continuant à progresser aux côtés de professionnels expérimentés.
+      </p>
+      <p>
+        Je me tiens à votre disposition pour un entretien afin de vous exposer plus en détail ma motivation.
+      </p>
+      <p>
+        Dans l'attente de votre réponse, je vous prie d'agréer, Madame, Monsieur, l'expression de mes
+        salutations distinguées.
+      </p>
+      <p class="signature">Melvin Lemonnier</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Melvin Lemonnier — <a href="index.html">Retour au portfolio</a></p>
+  </footer>
+  <script src="script.js?v=13"></script>
+</body>
+</html>
