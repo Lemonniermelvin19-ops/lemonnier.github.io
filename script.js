@@ -105,77 +105,94 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
 
-// ===== Petit robot BB-8 discret, infos utiles, sur toutes les pages =====
+// ===== Petit agent IA du portfolio : répond aux questions des visiteurs =====
 (function () {
-  const bb8SVG = `<svg class="bb8" viewBox="0 0 200 200" role="img" aria-label="Petit robot BB-8">
-  <g class="bb8-body">
-    <circle cx="100" cy="122" r="62" fill="#f8fafc"/>
-    <circle cx="100" cy="122" r="62" fill="none" stroke="#cbd5e1" stroke-width="3"/>
-    <circle cx="72" cy="104" r="17" fill="none" stroke="#f97316" stroke-width="7"/>
-    <circle cx="132" cy="140" r="20" fill="none" stroke="#f97316" stroke-width="7"/>
-    <circle cx="100" cy="122" r="10" fill="#f97316"/>
-    <path d="M44 142c34 18 78 18 112 0" fill="none" stroke="#94a3b8" stroke-width="4"/>
-    <path d="M52 88c28-16 68-16 96 0" fill="none" stroke="#94a3b8" stroke-width="4"/>
-  </g>
-  <g class="bb8-head">
-    <path d="M58 72c4-24 22-38 42-38s38 14 42 38c-26 8-58 8-84 0z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
-    <path d="M58 72c26 8 58 8 84 0l-2 8c-24 7-56 7-80 0z" fill="#f97316"/>
-    <circle cx="92" cy="54" r="11" fill="#111827"/>
-    <circle class="bb8-pupil" cx="95" cy="50" r="3.5" fill="#ffffff"/>
-    <circle cx="118" cy="58" r="6" fill="#111827"/>
-    <circle cx="120" cy="56" r="2" fill="#ffffff"/>
-    <circle cx="76" cy="62" r="4" fill="#f43f5e"/>
-    <path d="M112 36V14M126 38l8-18" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
-    <circle cx="112" cy="12" r="4" fill="#f97316"/>
-  </g>
-</svg>`;
-  const assistant = document.createElement("div");
-  assistant.id = "dog-assistant";
-  assistant.title = "Clique-moi !";
-  assistant.innerHTML = bb8SVG;
-  const bubble = document.createElement("div");
-  bubble.id = "dog-bubble";
-  document.body.append(bubble, assistant);
-  const phrases = [
-    "Bip bip ! Melvin cherche un stage de 5 semaines.",
-    "Son alternance commence en septembre, 3 jours entreprise / 2 jours CFA.",
-    "Il est à Villenoy (77) et alentours.",
-    "Regarde son projet E6 : pfSense, Proxmox, GLPI !",
-    "Son CV et sa lettre sont en haut de l'accueil.",
-    "Pour le contacter : page Contact !",
-    "Bip ! Sa veille parle de NIS2, 5G et IA."
-  ];
-  let phraseIndex = 0, bubbleTimer;
-  function say(text) {
-    bubble.textContent = text;
-    bubble.classList.add("show");
-    clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 4200);
-  }
-  setTimeout(() => say(phrases[0]), 1200);
-  setInterval(() => { phraseIndex = (phraseIndex + 1) % phrases.length; say(phrases[phraseIndex]); }, 16000);
-  assistant.addEventListener("click", () => {
-    phraseIndex = (phraseIndex + 1) % phrases.length;
-    say(phrases[phraseIndex]);
-    assistant.animate(
-      [{ transform: "translateX(0) rotate(0deg)" },
-       { transform: "translateX(-16px) rotate(-8deg)" },
-       { transform: "translateX(10px) rotate(6deg)" },
-       { transform: "translateX(0) rotate(0deg)" }],
-      { duration: 700, easing: "ease-out" }
-    );
+  const wrap = document.createElement("div");
+  wrap.id = "ai-agent";
+  wrap.innerHTML = `
+    <div id="ai-panel" hidden>
+      <div class="ai-head">
+        <span class="ai-dot"></span>
+        <strong>Agent du portfolio</strong>
+        <button id="ai-close" aria-label="Fermer">×</button>
+      </div>
+      <div id="ai-messages">
+        <p class="ai-msg ai-bot">Bonjour ! Je suis le petit agent de Melvin. Pose-moi une question sur son portfolio : stage, alternance, compétences, projets, CV...</p>
+      </div>
+      <div class="ai-chips">
+        <button type="button">Il cherche quoi ?</button>
+        <button type="button">Ses compétences ?</button>
+        <button type="button">Ses projets ?</button>
+        <button type="button">Comment le contacter ?</button>
+      </div>
+      <form id="ai-form">
+        <input id="ai-input" type="text" placeholder="Pose ta question..." autocomplete="off" />
+        <button type="submit" aria-label="Envoyer">➤</button>
+      </form>
+    </div>
+    <button id="ai-button" aria-label="Ouvrir l'agent du portfolio">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <line x1="50" y1="14" x2="50" y2="28" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+        <circle class="ai-antenna" cx="50" cy="11" r="6" fill="#38bdf8"/>
+        <rect x="18" y="28" width="64" height="50" rx="16" fill="#16223d" stroke="#38bdf8" stroke-width="3"/>
+        <circle class="ai-eye" cx="38" cy="50" r="6" fill="#38bdf8"/>
+        <circle class="ai-eye" cx="62" cy="50" r="6" fill="#38bdf8"/>
+        <path d="M38 66c7 5 17 5 24 0" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+        <rect x="8" y="44" width="8" height="20" rx="4" fill="#38bdf8"/>
+        <rect x="84" y="44" width="8" height="20" rx="4" fill="#38bdf8"/>
+      </svg>
+      <span class="ai-badge">IA</span>
+    </button>`;
+  document.body.appendChild(wrap);
+
+  const panel = wrap.querySelector("#ai-panel");
+  const messages = wrap.querySelector("#ai-messages");
+  const input = wrap.querySelector("#ai-input");
+  wrap.querySelector("#ai-button").addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) input.focus();
   });
-  let targetX = 0, currentX = 0, lastPointer = 0;
-  window.addEventListener("pointermove", (event) => {
-    lastPointer = Date.now();
-    const rect = assistant.getBoundingClientRect();
-    targetX = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / 340));
-  }, { passive: true });
-  (function animateBB8(now) {
-    if (Date.now() - lastPointer > 2000) targetX = Math.sin((now || 0) / 1400) * 0.7;
-    currentX += (targetX - currentX) * 0.08;
-    const head = assistant.querySelector(".bb8-head");
-    if (head) head.style.transform = `translateX(${(currentX * 7).toFixed(2)}px) rotate(${(currentX * 7).toFixed(2)}deg)`;
-    requestAnimationFrame(animateBB8);
-  })();
+  wrap.querySelector("#ai-close").addEventListener("click", () => { panel.hidden = true; });
+
+  const answers = [
+    [/stage|cherche|recherche|alternance|entreprise/, "Melvin cherche un stage de 5 semaines consécutives en administration système et sécurité réseau, à terminer avant fin avril. Ensuite, une alternance dès septembre, au rythme de 3 jours en entreprise / 2 jours en CFA. Il est situé à Villenoy (77) et ses alentours."],
+    [/comp[ée]tence|technique|outil|sait faire/, "Ses compétences : réseaux (IP, DHCP, DNS, VLAN, routage, pare-feux), systèmes (Windows Server 2022, Active Directory, Linux), outils (GLPI, pfSense, Proxmox, VirtualBox, Raspberry Pi) et cybersécurité (Wireshark, Nmap, Packet Tracer)."],
+    [/projet|e6|novatech|[ée]cole/, "Deux projets d'école : NovaTech, des lunettes intelligentes innovantes en groupe, et son projet E6, une infrastructure réseau complète avec Windows Server 2022, GLPI, VPN OpenVPN sur pfSense, VLAN sur Proxmox et schéma Draw.io."],
+    [/gefor|exp[ée]rience|parcours|stages/, "Ses stages : GEFOR à Paris (gestion de parc GLPI, Active Directory, Raspberry Pi, support niveau 1), L'AS Motors (maintenance Mac/PC/tablettes) et EFFA à Provins (réseaux, fibre optique, maison connectée)."],
+    [/contact|mail|t[ée]l[ée]phone|joindre|appeler/, "Tu peux contacter Melvin par e-mail : lemonniermelvin19@gmail.com, ou par téléphone au 07 83 61 57 90. La page Contact du site regroupe tout."],
+    [/cv|lettre|motivation/, "Son CV et sa lettre de motivation sont accessibles depuis l'accueil, avec les boutons « Mon CV » et « Lettre de motivation ». Tu peux aussi les télécharger en PDF."],
+    [/veille|actualit|nis2|5g|cyber/, "Sa veille technologique suit les réseaux, la cybersécurité, le cloud et l'IA, avec BFM Business (Tech & Co) et Micode. Sujets récents : la loi NIS2 en France, les data centers IA et la 5G optimisée par l'IA."],
+    [/formation|bts|sio|sisr|imcp|[ée]tude/, "Melvin est en 2e année de BTS SIO, option SISR, au CFA IMCP. SISR, c'est l'administration des systèmes, des réseaux et la cybersécurité."],
+    [/zone|où|ville|d[ée]placement|habite/, "Melvin est situé dans le 77, à Villenoy et ses alentours."],
+    [/bonjour|salut|hello|coucou/, "Bonjour ! Pose-moi une question sur Melvin : son stage, son alternance, ses compétences, ses projets ou comment le contacter."],
+    [/merci/, "Avec plaisir ! N'hésite pas si tu as une autre question sur le portfolio de Melvin."],
+    [/qui|melvin|pr[ée]sente/, "Melvin Lemonnier est étudiant en BTS SIO option SISR au CFA IMCP. Il se forme aux systèmes, réseaux et à la cybersécurité, et ce portfolio présente ses projets, stages, compétences et sa veille technologique."]
+  ];
+  function reply(question) {
+    const q = question.toLowerCase();
+    for (const [pattern, text] of answers) if (pattern.test(q)) return text;
+    return "Bonne question ! Je peux te renseigner sur son stage, son alternance, ses compétences, ses projets, ses stages, sa veille, son CV ou comment le contacter. Essaie par exemple : « Il cherche quoi ? »";
+  }
+  function addMessage(text, who) {
+    const p = document.createElement("p");
+    p.className = "ai-msg " + who;
+    p.textContent = text;
+    messages.appendChild(p);
+    messages.scrollTop = messages.scrollHeight;
+    return p;
+  }
+  function ask(question) {
+    if (!question.trim()) return;
+    addMessage(question, "ai-user");
+    const typing = addMessage("...", "ai-bot");
+    setTimeout(() => { typing.textContent = reply(question); messages.scrollTop = messages.scrollHeight; }, 550);
+  }
+  wrap.querySelector("#ai-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    ask(input.value);
+    input.value = "";
+  });
+  wrap.querySelectorAll(".ai-chips button").forEach((chip) =>
+    chip.addEventListener("click", () => ask(chip.textContent))
+  );
 })();
