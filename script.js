@@ -49,9 +49,10 @@ const cat = document.querySelector(".catbot");
 if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const head = cat.querySelector(".cat-head");
   const eyes = cat.querySelectorAll(".cat-eye");
-  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0, lastPointer = 0;
 
   window.addEventListener("pointermove", (event) => {
+    lastPointer = Date.now();
     const rect = cat.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -63,7 +64,13 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     targetY = (dy / dist) * strength;
   }, { passive: true });
 
-  (function animateCat() {
+  (function animateCat(now) {
+    // Sans souris (mobile ou curseur immobile), le chat regarde autour de lui
+    if (Date.now() - lastPointer > 1800) {
+      const t = (now || 0) / 1000;
+      targetX = Math.sin(t * 0.9) * 0.85;
+      targetY = Math.sin(t * 1.7) * 0.45;
+    }
     currentX += (targetX - currentX) * 0.12;
     currentY += (targetY - currentY) * 0.12;
     const eyeX = (currentX * 6).toFixed(2);
