@@ -96,3 +96,14 @@ h1.typing::after{content:"|";color:var(--accent);-webkit-text-fill-color:var(--a
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(129,140,248,.12),transparent 60%),var(--bg)}
 .card,.timeline-item{backdrop-filter:blur(4px)}
+
+/* ===== Petit chat robot animé ===== */
+.catbot{width:150px;height:150px;margin-bottom:1.4rem;filter:drop-shadow(0 16px 34px rgba(56,189,248,.30));animation:floaty 4.5s ease-in-out infinite;cursor:pointer}
+.cat-head{transform-origin:100px 105px;transition:transform .12s ease-out;will-change:transform}
+.cat-eye{transform-origin:center;transform-box:fill-box;will-change:transform}
+.catbot.blink .cat-eye{animation:catBlink .22s ease}
+@keyframes catBlink{0%,100%{transform:var(--eye-move,none) scaleY(1)}45%,55%{transform:var(--eye-move,none) scaleY(.08)}}
+.cat-antenna-light{animation:antennaGlow 1.8s ease-in-out infinite}
+@keyframes antennaGlow{0%,100%{opacity:1}50%{opacity:.45}}
+.catbot:hover .cat-head{transition:transform .05s ease-out}
+@media (prefers-reduced-motion: reduce){.catbot{animation:none}}

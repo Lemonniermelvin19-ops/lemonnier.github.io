@@ -43,3 +43,57 @@ if (heroTitle && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     }
   }, 55);
 }
+
+// Petit chat robot : les yeux et la tête suivent le curseur
+const cat = document.querySelector(".catbot");
+if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const head = cat.querySelector(".cat-head");
+  const eyes = cat.querySelectorAll(".cat-eye");
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+  window.addEventListener("pointermove", (event) => {
+    const rect = cat.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = event.clientX - cx;
+    const dy = event.clientY - cy;
+    const dist = Math.hypot(dx, dy) || 1;
+    const strength = Math.min(dist / 320, 1);
+    targetX = (dx / dist) * strength;
+    targetY = (dy / dist) * strength;
+  }, { passive: true });
+
+  (function animateCat() {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    const eyeX = (currentX * 6).toFixed(2);
+    const eyeY = (currentY * 4.5).toFixed(2);
+    eyes.forEach((eye) => {
+      eye.style.setProperty("--eye-move", `translate(${eyeX}px, ${eyeY}px)`);
+      if (!cat.classList.contains("blink")) {
+        eye.style.transform = `translate(${eyeX}px, ${eyeY}px)`;
+      }
+    });
+    head.style.transform = `translate(${(currentX * 5).toFixed(2)}px, ${(currentY * 3.5).toFixed(2)}px) rotate(${(currentX * 6).toFixed(2)}deg)`;
+    requestAnimationFrame(animateCat);
+  })();
+
+  // Clignement des yeux, comme un vrai petit chat
+  (function blinkLoop() {
+    setTimeout(() => {
+      cat.classList.add("blink");
+      setTimeout(() => cat.classList.remove("blink"), 240);
+      blinkLoop();
+    }, 2200 + Math.random() * 2600);
+  })();
+
+  // Petit saut content au clic
+  cat.addEventListener("click", () => {
+    cat.animate(
+      [{ transform: "translateY(0) scale(1)" },
+       { transform: "translateY(-16px) scale(1.05) rotate(-3deg)" },
+       { transform: "translateY(0) scale(1)" }],
+      { duration: 480, easing: "ease-out" }
+    );
+  });
+}

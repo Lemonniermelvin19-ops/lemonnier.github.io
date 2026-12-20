@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio professionnel de Melvin Lemonnier — étudiant en BTS SIO option SISR." />
   <title>Melvin Lemonnier — Portfolio BTS SIO SISR</title>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html"><img class="logo-avatar" src="avatar.svg?v=10" alt="" />Melvin<span>.</span></a>
+    <a class="logo" href="index.html"><img class="logo-avatar" src="avatar.svg?v=11" alt="" />Melvin<span>.</span></a>
     <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
     <nav class="nav">
       <a href="index.html" class="active">Accueil</a>
@@ -26,7 +26,52 @@
   <main>
     <!-- ACCUEIL -->
     <section id="accueil" class="hero">
-      <img class="hero-avatar" src="avatar.svg?v=10" alt="Avatar de Melvin Lemonnier" />
+      <svg class="catbot" viewBox="0 0 200 200" role="img" aria-label="Petit chat robot bleu qui suit le curseur">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2b47"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#0f172a"/>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="url(#g)" stroke-width="5"/>
+  <g class="cat-head">
+  <!-- antenne -->
+  <line x1="100" y1="34" x2="100" y2="52" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <circle class="cat-antenna-light" cx="100" cy="30" r="8" fill="#38bdf8"/>
+  <circle cx="100" cy="30" r="13" fill="none" stroke="#38bdf8" stroke-width="2" opacity=".45"/>
+  <!-- oreilles de chat robot -->
+  <path d="M48 78 L40 38 L82 56 Z" fill="url(#face)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M152 78 L160 38 L118 56 Z" fill="url(#face)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M53 68 L49 48 L72 58 Z" fill="#f9a8d4"/>
+  <path d="M147 68 L151 48 L128 58 Z" fill="#f9a8d4"/>
+  <!-- tête -->
+  <rect x="42" y="54" width="116" height="98" rx="42" fill="url(#face)" stroke="url(#g)" stroke-width="4"/>
+  <!-- écran visage -->
+  <rect x="56" y="68" width="88" height="70" rx="32" fill="#0b1220"/>
+  <!-- yeux mignons qui suivent le curseur -->
+  <g class="cat-eye"><ellipse cx="82" cy="98" rx="8" ry="11" fill="#38bdf8"/><circle cx="85" cy="94" r="3" fill="#ffffff"/></g>
+  <g class="cat-eye"><ellipse cx="118" cy="98" rx="8" ry="11" fill="#38bdf8"/><circle cx="121" cy="94" r="3" fill="#ffffff"/></g>
+  <!-- joues roses -->
+  <ellipse cx="68" cy="116" rx="7" ry="4.5" fill="#f9a8d4" opacity=".85"/>
+  <ellipse cx="132" cy="116" rx="7" ry="4.5" fill="#f9a8d4" opacity=".85"/>
+  <!-- bouche chat -->
+  <path d="M92 114c3 4 6 5 8 5s5-1 8-5" fill="none" stroke="#e8edf7" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- moustaches -->
+  <path d="M58 108 44 104M58 118l-14 3M142 108l14-4M142 118l14 3" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <!-- petit corps -->
+  <path d="M72 156c8-6 18-9 28-9s20 3 28 9l6 22H66z" fill="url(#g)"/>
+  <circle cx="100" cy="166" r="5" fill="#ffffff" opacity=".9"/>
+  <!-- pattes -->
+  <ellipse cx="62" cy="170" rx="10" ry="8" fill="url(#face)" stroke="url(#g)" stroke-width="3"/>
+  <ellipse cx="138" cy="170" rx="10" ry="8" fill="url(#face)" stroke="url(#g)" stroke-width="3"/>
+</svg>
+
       <p class="eyebrow">Portfolio professionnel — BTS SIO SISR · CFA IMCP</p>
       <h1>Bonjour, je suis Melvin Lemonnier.</h1>
       <p class="hero-text">
@@ -67,6 +112,6 @@
     <p>© <span id="year"></span> Melvin Lemonnier — Portfolio BTS SIO. Hébergé sur GitHub Pages.</p>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
