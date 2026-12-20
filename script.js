@@ -156,6 +156,7 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 3400);
   }
   setTimeout(() => say(phrases[0]), 900);
+  setInterval(() => { phraseIndex = (phraseIndex + 1) % phrases.length; say(phrases[phraseIndex]); }, 20000);
   assistant.addEventListener("click", () => {
     phraseIndex = (phraseIndex + 1) % phrases.length;
     say(phrases[phraseIndex]);
@@ -190,8 +191,8 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     }
     currentX += (targetX - currentX) * 0.14;
     currentY += (targetY - currentY) * 0.14;
-    const eyeX = (currentX * 7).toFixed(2);
-    const eyeY = (currentY * 5).toFixed(2);
+    const eyeX = (currentX * 14).toFixed(2);
+    const eyeY = (currentY * 10).toFixed(2);
     dogs.forEach((dog) => {
       dog.querySelectorAll(".dog-eye").forEach((eye) => {
         eye.style.setProperty("--eye-move", `translate(${eyeX}px, ${eyeY}px)`);
