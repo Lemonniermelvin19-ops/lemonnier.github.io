@@ -73,15 +73,15 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     }
     currentX += (targetX - currentX) * 0.12;
     currentY += (targetY - currentY) * 0.12;
-    const eyeX = (currentX * 6).toFixed(2);
-    const eyeY = (currentY * 4.5).toFixed(2);
+    const eyeX = (currentX * 10).toFixed(2);
+    const eyeY = (currentY * 7).toFixed(2);
     eyes.forEach((eye) => {
       eye.style.setProperty("--eye-move", `translate(${eyeX}px, ${eyeY}px)`);
       if (!cat.classList.contains("blink")) {
         eye.style.transform = `translate(${eyeX}px, ${eyeY}px)`;
       }
     });
-    head.style.transform = `translate(${(currentX * 5).toFixed(2)}px, ${(currentY * 3.5).toFixed(2)}px) rotate(${(currentX * 6).toFixed(2)}deg)`;
+    head.style.transform = `translate(${(currentX * 8).toFixed(2)}px, ${(currentY * 5).toFixed(2)}px) rotate(${(currentX * 10).toFixed(2)}deg)`;
     requestAnimationFrame(animateCat);
   })();
 
