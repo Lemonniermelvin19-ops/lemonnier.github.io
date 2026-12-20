@@ -216,3 +216,14 @@ body{background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.14),tra
 @keyframes armWaveR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(16deg)}}
 @media(max-width:640px){#dog-assistant .towelie{width:90px;height:90px}}
 @media (prefers-reduced-motion: reduce){#dog-assistant,.towelie-body,.towelie-arm-left,.towelie-arm-right{animation:none}}
+
+/* ===== BB-8 discret ===== */
+#dog-assistant{width:86px;height:86px;right:14px;bottom:12px;animation:bb8Roll 8s ease-in-out infinite}
+@keyframes bb8Roll{0%,100%{transform:translateX(6px)}50%{transform:translateX(-16px)}}
+#dog-assistant .bb8{width:86px;height:86px;display:block;filter:drop-shadow(0 10px 22px rgba(2,8,23,.5))}
+.bb8-body{transform-origin:100px 122px;animation:bb8BodyRoll 8s ease-in-out infinite}
+@keyframes bb8BodyRoll{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-14deg)}}
+.bb8-head{transform-origin:100px 72px;will-change:transform}
+#dog-bubble{right:104px;bottom:76px;max-width:190px;font-size:.82rem;padding:.55rem .7rem}
+@media(max-width:640px){#dog-assistant{width:70px;height:70px}#dog-assistant .bb8{width:70px;height:70px}#dog-bubble{right:86px;bottom:62px;max-width:160px}}
+@media (prefers-reduced-motion: reduce){#dog-assistant,.bb8-body{animation:none}}

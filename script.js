@@ -105,94 +105,77 @@ if (cat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 }
 
-// ===== Serviette animée, présente sur toutes les pages =====
+// ===== Petit robot BB-8 discret, infos utiles, sur toutes les pages =====
 (function () {
-  const towelSVG = `<svg class="towelie" viewBox="0 0 200 200" role="img" aria-label="Serviette, le personnage serviette animé">
-  <circle cx="100" cy="100" r="94" fill="#0f172a"/>
-  <circle cx="100" cy="100" r="94" fill="none" stroke="#38bdf8" stroke-width="4"/>
-  <g class="towelie-body">
-    <!-- jambes -->
-    <path d="M78 158v20M122 158v20" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
-    <ellipse cx="72" cy="182" rx="13" ry="6" fill="#111827"/>
-    <ellipse cx="128" cy="182" rx="13" ry="6" fill="#111827"/>
-    <!-- bras -->
-    <path class="towelie-arm towelie-arm-left" d="M52 104c-16 4-26 14-28 28" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
-    <path class="towelie-arm towelie-arm-right" d="M148 104c16 4 26 14 28 28" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
-    <!-- corps serviette -->
-    <path d="M52 34c16-8 80-8 96 0l6 124c-34 10-74 10-108 0z" fill="#38bdf8"/>
-    <path d="M52 34c16-8 80-8 96 0l2 34c-32-8-68-8-100 0z" fill="#7dd3fc"/>
-    <path d="M48 132c34 9 70 9 104 0l2 26c-34 10-74 10-108 0z" fill="#0284c7"/>
-    <path d="M60 48v96M140 48v96" stroke="#0284c7" stroke-width="3" opacity=".45"/>
-    <!-- yeux -->
-    <circle cx="80" cy="88" r="15" fill="#ffffff"/>
-    <circle cx="120" cy="88" r="15" fill="#ffffff"/>
-    <circle class="towelie-pupil" cx="80" cy="90" r="6" fill="#111827"/>
-    <circle class="towelie-pupil" cx="120" cy="90" r="6" fill="#111827"/>
-    <circle cx="82" cy="87" r="2" fill="#ffffff"/>
-    <circle cx="122" cy="87" r="2" fill="#ffffff"/>
-    <!-- bouche -->
-    <path class="towelie-mouth" d="M84 122c8 7 24 7 32 0" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="62" cy="112" rx="8" ry="5" fill="#f9a8d4" opacity=".75"/>
-    <ellipse cx="138" cy="112" rx="8" ry="5" fill="#f9a8d4" opacity=".75"/>
+  const bb8SVG = `<svg class="bb8" viewBox="0 0 200 200" role="img" aria-label="Petit robot BB-8">
+  <g class="bb8-body">
+    <circle cx="100" cy="122" r="62" fill="#f8fafc"/>
+    <circle cx="100" cy="122" r="62" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <circle cx="72" cy="104" r="17" fill="none" stroke="#f97316" stroke-width="7"/>
+    <circle cx="132" cy="140" r="20" fill="none" stroke="#f97316" stroke-width="7"/>
+    <circle cx="100" cy="122" r="10" fill="#f97316"/>
+    <path d="M44 142c34 18 78 18 112 0" fill="none" stroke="#94a3b8" stroke-width="4"/>
+    <path d="M52 88c28-16 68-16 96 0" fill="none" stroke="#94a3b8" stroke-width="4"/>
+  </g>
+  <g class="bb8-head">
+    <path d="M58 72c4-24 22-38 42-38s38 14 42 38c-26 8-58 8-84 0z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M58 72c26 8 58 8 84 0l-2 8c-24 7-56 7-80 0z" fill="#f97316"/>
+    <circle cx="92" cy="54" r="11" fill="#111827"/>
+    <circle class="bb8-pupil" cx="95" cy="50" r="3.5" fill="#ffffff"/>
+    <circle cx="118" cy="58" r="6" fill="#111827"/>
+    <circle cx="120" cy="56" r="2" fill="#ffffff"/>
+    <circle cx="76" cy="62" r="4" fill="#f43f5e"/>
+    <path d="M112 36V14M126 38l8-18" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="112" cy="12" r="4" fill="#f97316"/>
   </g>
 </svg>`;
   const assistant = document.createElement("div");
   assistant.id = "dog-assistant";
   assistant.title = "Clique-moi !";
-  assistant.innerHTML = towelSVG;
+  assistant.innerHTML = bb8SVG;
   const bubble = document.createElement("div");
   bubble.id = "dog-bubble";
   document.body.append(bubble, assistant);
   const phrases = [
-    "Salut, moi c'est Serviette !",
-    "N'oublie pas d'apporter une serviette !",
-    "Je reste avec toi sur toutes les pages !",
-    "Tu cherches un stage ? Va voir « Je recherche » !",
-    "Clique sur Contact pour écrire à Melvin !",
-    "Super portfolio, non ?"
+    "Bip bip ! Melvin cherche un stage de 5 semaines.",
+    "Son alternance commence en septembre, 3 jours entreprise / 2 jours CFA.",
+    "Il est à Villenoy (77) et alentours.",
+    "Regarde son projet E6 : pfSense, Proxmox, GLPI !",
+    "Son CV et sa lettre sont en haut de l'accueil.",
+    "Pour le contacter : page Contact !",
+    "Bip ! Sa veille parle de NIS2, 5G et IA."
   ];
   let phraseIndex = 0, bubbleTimer;
   function say(text) {
     bubble.textContent = text;
     bubble.classList.add("show");
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 3400);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 4200);
   }
-  setTimeout(() => say(phrases[0]), 900);
-  setInterval(() => { phraseIndex = (phraseIndex + 1) % phrases.length; say(phrases[phraseIndex]); }, 20000);
+  setTimeout(() => say(phrases[0]), 1200);
+  setInterval(() => { phraseIndex = (phraseIndex + 1) % phrases.length; say(phrases[phraseIndex]); }, 16000);
   assistant.addEventListener("click", () => {
     phraseIndex = (phraseIndex + 1) % phrases.length;
     say(phrases[phraseIndex]);
     assistant.animate(
-      [{ transform: "translateY(0) rotate(0deg)" },
-       { transform: "translateY(-18px) rotate(-6deg)" },
-       { transform: "translateY(0) rotate(6deg)" },
-       { transform: "translateY(0) rotate(0deg)" }],
-      { duration: 600, easing: "ease-out" }
+      [{ transform: "translateX(0) rotate(0deg)" },
+       { transform: "translateX(-16px) rotate(-8deg)" },
+       { transform: "translateX(10px) rotate(6deg)" },
+       { transform: "translateX(0) rotate(0deg)" }],
+      { duration: 700, easing: "ease-out" }
     );
   });
-  let targetX = 0, targetY = 0, currentX = 0, currentY = 0, lastPointer = 0;
+  let targetX = 0, currentX = 0, lastPointer = 0;
   window.addEventListener("pointermove", (event) => {
     lastPointer = Date.now();
     const rect = assistant.getBoundingClientRect();
-    const dx = event.clientX - (rect.left + rect.width / 2);
-    const dy = event.clientY - (rect.top + rect.height / 2);
-    const dist = Math.hypot(dx, dy) || 1;
-    const strength = Math.min(dist / 340, 1);
-    targetX = (dx / dist) * strength;
-    targetY = (dy / dist) * strength;
+    targetX = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / 340));
   }, { passive: true });
-  (function animateTowel(now) {
-    if (Date.now() - lastPointer > 1800) {
-      const t = (now || 0) / 1000;
-      targetX = Math.sin(t * 0.9) * 0.85;
-      targetY = Math.sin(t * 1.7) * 0.45;
-    }
-    currentX += (targetX - currentX) * 0.1;
-    currentY += (targetY - currentY) * 0.1;
-    assistant.querySelectorAll(".towelie-pupil").forEach((pupil) => {
-      pupil.style.transform = `translate(${(currentX * 6).toFixed(2)}px, ${(currentY * 5).toFixed(2)}px)`;
-    });
-    requestAnimationFrame(animateTowel);
+  (function animateBB8(now) {
+    if (Date.now() - lastPointer > 2000) targetX = Math.sin((now || 0) / 1400) * 0.7;
+    currentX += (targetX - currentX) * 0.08;
+    const head = assistant.querySelector(".bb8-head");
+    if (head) head.style.transform = `translateX(${(currentX * 7).toFixed(2)}px) rotate(${(currentX * 7).toFixed(2)}deg)`;
+    requestAnimationFrame(animateBB8);
   })();
 })();
