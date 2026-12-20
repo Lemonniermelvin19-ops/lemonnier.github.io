@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CV de Melvin Lemonnier — Technicien Systèmes et Réseaux, BTS SIO option SISR." />
+  <title>CV — Melvin Lemonnier</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cv{max-width:880px;margin:0 auto;padding:2.5rem clamp(1rem,5vw,2rem) 4rem}
+    .cv h1{font-size:clamp(2rem,5vw,3rem)}
+    .cv .role{font-size:1.2rem;color:var(--accent);font-weight:700}
+    .cv section{padding:2rem 0;border-top:1px solid var(--border)}
+    .cv h2{font-size:1.5rem}
+    .cv .item{margin-bottom:1.6rem}
+    .cv .item p,.cv li{color:var(--muted)}
+    .cv ul{padding-left:1.3rem;display:grid;gap:.35rem;margin-top:.5rem}
+    .cv .date{color:var(--accent);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+    .cv-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+    @media print{
+      body{background:#fff;color:#111}
+      .site-header,.cv-actions,.site-footer{display:none}
+      .cv .item p,.cv li{color:#333}
+      .tags li{color:#333;border-color:#bbb}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Melvin<span>.</span></a>
+    <nav class="nav" style="display:flex">
+      <a href="index.html">← Retour au portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="cv">
+    <p class="eyebrow">Curriculum vitae</p>
+    <h1>Melvin Lemonnier</h1>
+    <p class="role">Technicien Systèmes et Réseaux — BTS SIO option SISR</p>
+    <p style="margin-top:.8rem;color:var(--muted)">
+      Recherche un stage de 5 semaines consécutives en administration système et sécurité réseau.
+      Rythme : 3 jours en entreprise / 2 jours en CFA.
+    </p>
+    <ul class="hero-tags">
+      <li><a href="mailto:lemonniermelvin19@gmail.com">lemonniermelvin19@gmail.com</a></li>
+      <li><a href="tel:+33783615790">07 83 61 57 90</a></li>
+      <li><a href="https://github.com/Lemonniermelvin19-ops" target="_blank" rel="noopener">GitHub : Lemonniermelvin19-ops</a></li>
+    </ul>
+    <div class="cv-actions">
+      <button class="btn btn-primary" onclick="window.print()" style="cursor:pointer;font:inherit">Imprimer / enregistrer en PDF</button>
+      <a class="btn btn-ghost" href="index.html">Voir le portfolio</a>
+    </div>
+
+    <section>
+      <h2>Résumé</h2>
+      <p style="color:var(--muted)">
+        Étudiant en 2<sup>e</sup> année de BTS SIO option SISR (Solutions d'Infrastructure, Systèmes et Réseaux),
+        je recherche un stage de cinq semaines consécutives dans l'administration système et la sécurité réseau
+        pour développer mes compétences. Rigoureux et adaptable, j'ai déjà réalisé plusieurs stages au cours
+        desquels j'ai pu appliquer mes compétences et progresser dans la connaissance du fonctionnement du
+        matériel informatique.
+      </p>
+    </section>
+
+    <section>
+      <h2>Expérience</h2>
+      <div class="item">
+        <p class="date">Mars – avril 2026 · Paris 1<sup>er</sup></p>
+        <h3>Technicien informatique (stage) — GEFOR</h3>
+        <ul>
+          <li>Support technique de niveau 1 : problèmes de réseaux, mise en place de logiciels, partage de fichiers</li>
+          <li>Configuration d'utilisateurs réseaux</li>
+          <li>Paramétrage d'ordinateurs</li>
+          <li>Installation de nouveaux postes de travail</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="date">Janvier – février 2025 · Villers-Cotterêts (02)</p>
+        <h3>Technicien de maintenance (stage) — L'AS Motors</h3>
+        <ul>
+          <li>Maintenance informatique sur Mac, PC et tablettes</li>
+          <li>Diagnostic de matériels techniques : détection de pannes, recherche de solutions, mises à jour et changement de matériels</li>
+          <li>Intégration dans une équipe de deux salariés</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="date">2022 – 2024 · Provins (77) · 3 stages de 6 semaines</p>
+        <h3>Technicien informatique (stages) — EFFA</h3>
+        <ul>
+          <li>Appui à la maintenance de matériels électriques et informatiques</li>
+          <li>Câblage de matériels électroménagers</li>
+          <li>Installation de postes internet et raccordements fibre optique</li>
+          <li>Participation à l'installation de réseaux informatiques et de solutions de maison connectée (caméras, éclairage intelligent)</li>
+          <li>Intégration dans une équipe de 5 à 6 salariés</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formation</h2>
+      <div class="item">
+        <p class="date">Septembre 2025 – juin 2027 · Paris 10<sup>e</sup></p>
+        <h3>BTS SIO option SISR — CFA IMCP</h3>
+        <ul>
+          <li>Notions en sécurité des réseaux (Windows / Linux)</li>
+          <li>Outils : Wireshark, Packet Tracer, VirtualBox, Bash, PowerShell</li>
+          <li>Projet E6 : infrastructure réseau complète (Windows Server 2022, pfSense, Proxmox, GLPI, OpenVPN, VLAN, Draw.io)</li>
+          <li>Projet de groupe NovaTech : lunettes intelligentes innovantes</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="date">2022 – 2024 · Meaux (77)</p>
+        <h3>Bac Professionnel Systèmes Numériques — Lycée Pierre de Coubertin</h3>
+        <ul>
+          <li>Projet collectif : montage et configuration d'ordinateurs de type PC</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Compétences informatiques</h2>
+      <div class="grid grid-2" style="margin-top:1rem">
+        <article class="card"><h3>Réseaux</h3><p>IP, DHCP, DNS, routage, pare-feux, VLAN, VPN</p></article>
+        <article class="card"><h3>Systèmes</h3><p>Windows / Linux : installation, configuration, Windows Server 2022</p></article>
+        <article class="card"><h3>Cybersécurité</h3><p>Bonnes pratiques Nmap et Wireshark, sécurité des réseaux</p></article>
+        <article class="card"><h3>Virtualisation &amp; simulation</h3><p>VirtualBox, Proxmox, Packet Tracer</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Langues, points forts et centres d'intérêt</h2>
+      <ul class="tags">
+        <li>Anglais B1</li><li>Curieux</li><li>Rigoureux</li><li>Esprit d'équipe</li><li>Adaptable</li>
+      </ul>
+      <p style="margin-top:1.2rem;color:var(--muted)">
+        Course de fond, football · Musique, organisation d'événements ·
+        Cybersécurité, réseaux, nouvelles technologies.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Melvin Lemonnier — <a href="index.html">Retour au portfolio</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
